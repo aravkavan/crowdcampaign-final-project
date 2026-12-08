@@ -60,13 +60,21 @@ export async function chooseImage(campaignId, imageId) {
 // Styles to make next: the newest round's pictures that weren't kept. All 4 if every one was kept.
 export async function stylesToRedo(campaignId, allStyles) {
   const { rows } = await query(
-    `SELECT style FROM idea_images
-      WHERE campaign_id = $1 AND NOT kept AND NOT chosen
+    `SELECT style, (kept OR chosen) AS stays FROM idea_images
+      WHERE campaign_id = $1
         AND round = (SELECT max(round) FROM idea_images WHERE campaign_id = $1)`,
     [campaignId],
   );
-  const wanted = new Set(rows.map((r) => r.style));
-  return wanted.size ? allStyles.filter((s) => wanted.has(s)) : allStyles;
+  const redo = rows.filter((r) => !r.stays).map((r) => r.style);
+  if (!redo.length) return allStyles;
+  const staying = new Set(rows.filter((r) => r.stays).map((r) => r.style));
+  const picked = allStyles.filter((s) => redo.includes(s));
+  // A picture in a style the app no longer uses (like the old "Bold shapes") is redone in a
+  // current style that has no kept picture yet.
+  const oldStyles = redo.filter((s) => !allStyles.includes(s)).length;
+  const spare = allStyles.filter((s) => !picked.includes(s) && !staying.has(s));
+  const styles = [...picked, ...spare.slice(0, oldStyles)];
+  return styles.length ? styles : allStyles;
 }
 
 // After a new round, older pictures that weren't kept are no longer needed.

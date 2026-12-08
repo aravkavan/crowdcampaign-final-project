@@ -1,0 +1,23 @@
+{
+ "iteration": 10,
+ "question": "Does the honest gain estimate match readers it hasn't seen?",
+ "run_at": "2026-11-30T23:42:08-05:00",
+ "dry_run": false,
+ "settings": {
+  "pick_share": 0.1,
+  "ideas": 4,
+  "seed": 7,
+  "min_impressions": 1000
+ },
+ "stories": 1503,
+ "shrink_factor": 0.161,
+ "naive_gain": 51.9,
+ "actual_gain": 9.6,
+ "corrected_gain": 8.4,
+ "naive_error": 42.2,
+ "corrected_error": 1.3,
+ "median_story_error": {
+  "naive": 42.6,
+  "corrected": 18.1
+ }
+}

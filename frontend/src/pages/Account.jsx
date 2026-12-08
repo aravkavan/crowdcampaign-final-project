@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
@@ -19,9 +19,79 @@ export default function Account() {
         </div>
       </header>
       <EmailSection />
+      <AboutSection />
       <PasswordSection />
       <DeleteSection />
     </div>
+  );
+}
+
+// Optional. Only used as totals in a campaign's Insights ("who gave ideas"), never shown by name.
+function AboutSection() {
+  const [age, setAge] = useState('');
+  const [country, setCountry] = useState('');
+  const [groups, setGroups] = useState([]);
+  const [error, setError] = useState('');
+  const [done, setDone] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    let live = true;
+    api('/api/me/profile')
+      .then((p) => {
+        if (!live) return;
+        setAge(p.age_group ?? '');
+        setCountry(p.country ?? '');
+        setGroups(p.age_groups);
+      })
+      .catch((err) => live && setError(err.message));
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setError('');
+    setDone('');
+    setBusy(true);
+    try {
+      const p = await api('/api/me/profile', { method: 'PUT', body: { age_group: age || null, country: country.trim() || null } });
+      setAge(p.age_group ?? '');
+      setCountry(p.country ?? '');
+      setDone('Saved.');
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="panel" aria-labelledby="about-heading">
+      <h2 id="about-heading" className="panel-title">About you (optional)</h2>
+      <p className="muted small">Brands see these only as totals in their campaign’s insights, never next to your name. Leave them empty if you like.</p>
+      <form className="stack" onSubmit={handleSubmit} noValidate>
+        <Alert tone="error">{error}</Alert>
+        <Alert tone="success">{done}</Alert>
+        <div className="field-pair">
+          <Field as="select" label="Age group" value={age} onChange={(e) => setAge(e.target.value)}>
+            <option value="">Prefer not to say</option>
+            {groups.map((g) => (
+              <option key={g} value={g}>
+                {g}
+              </option>
+            ))}
+          </Field>
+          <Field label="Country" value={country} maxLength={56} autoComplete="country-name" onChange={(e) => setCountry(e.target.value)} />
+        </div>
+        <div className="form-actions">
+          <Button type="submit" loading={busy}>
+            Save
+          </Button>
+        </div>
+      </form>
+    </section>
   );
 }
 

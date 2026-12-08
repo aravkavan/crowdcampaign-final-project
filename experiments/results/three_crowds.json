@@ -1,0 +1,139 @@
+{
+ "iteration": 7,
+ "question": "3-crowd test: people vs AI vs mixed",
+ "run_at": "2026-11-30T23:39:44-05:00",
+ "model": "gemini:gemini-3.5-flash-lite",
+ "dry_run": false,
+ "partial": null,
+ "settings": {
+  "stories": 30,
+  "seed": 7,
+  "writers": [
+   "Maya",
+   "Jake",
+   "Lily",
+   "Tom"
+  ]
+ },
+ "stories": 30,
+ "crowds": {
+  "people": {
+   "variety": 0.859,
+   "best_score": 7.4
+  },
+  "ai": {
+   "variety": 0.884,
+   "best_score": 6.27
+  },
+  "mixed": {
+   "variety": 0.927,
+   "best_score": 7.37
+  }
+ },
+ "verdict": "Most varied: Mixed crowd. Best top idea: People crowd",
+ "judge_favourite_from_ai": 26.7,
+ "judge_found_real_winner_among_people": 33.3,
+ "real_winner_chance": 25.0,
+ "ai_calls": 22,
+ "examples": [
+  {
+   "lede": "Oh, boy. Yeah... I kind of can't see it going the same way for African American characters as it did for Caucasian ones.",
+   "crowds": {
+    "people": [
+     "What 'Sons Of Anarchy' And 'Breaking Bad' Would Have Been Like If The Stars Were Black Men",
+     "If The Main Characters Were Black Men, How Would Your Favorite TV Shows Be Different?",
+     "If 'Walter White' Had Been 'Walter Black,' And Other Observations On White Privilege In TV",
+     "If You Don't Think Race Is A Problem In America, A Spoof On These Popular Shows Will Make You Wonder"
+    ],
+    "ai": [
+     "Why Representation in Media Is Getting a Serious Makeover Worth Watching",
+     "Why Hollywood still needs to step up its game for every single kid.",
+     "Why Hollywood's diversity problem is finally getting the honest conversation it desperately needs right now.",
+     "A Hard Look At Representation Shows Us Why Diversity In Stories Matters So Much"
+    ],
+    "mixed": [
+     "What 'Sons Of Anarchy' And 'Breaking Bad' Would Have Been Like If The Stars Were Black Men",
+     "If The Main Characters Were Black Men, How Would Your Favorite TV Shows Be Different?",
+     "Why Representation in Media Is Getting a Serious Makeover Worth Watching",
+     "Why Hollywood still needs to step up its game for every single kid."
+    ]
+   },
+   "scores": {
+    "What 'Sons Of Anarchy' And 'Breaking Bad' Would Have Been Like If The Stars Were Black Men": 7,
+    "Why Hollywood still needs to step up its game for every single kid.": 3,
+    "If You Don't Think Race Is A Problem In America, A Spoof On These Popular Shows Will Make You Wonder": 6,
+    "Why Hollywood's diversity problem is finally getting the honest conversation it desperately needs right now.": 3,
+    "If 'Walter White' Had Been 'Walter Black,' And Other Observations On White Privilege In TV": 8,
+    "Why Representation in Media Is Getting a Serious Makeover Worth Watching": 4,
+    "If The Main Characters Were Black Men, How Would Your Favorite TV Shows Be Different?": 7,
+    "A Hard Look At Representation Shows Us Why Diversity In Stories Matters So Much": 3
+   }
+  },
+  {
+   "lede": "He takes down climate change deniers using only air-quotes and the phrase \"so-called.\"",
+   "crowds": {
+    "people": [
+     "A serious joke about climate change reveals one big question: how can we really change minds?",
+     "A \u201cha-ha\" funny joke about climate change reveals a funny-like-strange problem about changing minds",
+     "Is it climate change or mind change? These 5 steps can help both. (Bonus: a \"so-called\" joke.)",
+     "First, a cathartic joke about 'so-called' climate change. Then, some real talk about changing minds."
+    ],
+    "ai": [
+     "This Guy's Shady Debating Style Just Got the Ultimate Aesthetic Upgrade",
+     "Watch this guy shut down science deniers without breaking a sweat.",
+     "Watch how this brilliant scientist shuts down climate deniers with just two words.",
+     "How One Clever Speaker Silences Climate Skeptics Without Even Raising His Voice"
+    ],
+    "mixed": [
+     "A serious joke about climate change reveals one big question: how can we really change minds?",
+     "A \u201cha-ha\" funny joke about climate change reveals a funny-like-strange problem about changing minds",
+     "This Guy's Shady Debating Style Just Got the Ultimate Aesthetic Upgrade",
+     "Watch this guy shut down science deniers without breaking a sweat."
+    ]
+   },
+   "scores": {
+    "How One Clever Speaker Silences Climate Skeptics Without Even Raising His Voice": 6,
+    "This Guy's Shady Debating Style Just Got the Ultimate Aesthetic Upgrade": 3,
+    "Is it climate change or mind change? These 5 steps can help both. (Bonus: a \"so-called\" joke.)": 3,
+    "Watch this guy shut down science deniers without breaking a sweat.": 7,
+    "First, a cathartic joke about 'so-called' climate change. Then, some real talk about changing minds.": 2,
+    "Watch how this brilliant scientist shuts down climate deniers with just two words.": 8,
+    "A \u201cha-ha\" funny joke about climate change reveals a funny-like-strange problem about changing minds": 2,
+    "A serious joke about climate change reveals one big question: how can we really change minds?": 2
+   }
+  },
+  {
+   "lede": "It's really, really hard to be this bad ass. Luckily, she's got it covered.",
+   "crowds": {
+    "people": [
+     "She Stripped Down To Her Underwear On A Busy Street And Held Up 2 Bags. And Everyone Stared.",
+     "A Woman In Lingerie Is Fighting Back Against Street Harassment, And The Crowd Is Speechless",
+     "She Stands On A Box In Her Lingerie Holding A List Of The Things They Said To Her. Bad. Ass.",
+     "She Was Tired Of Being Harassed, Catcalled And Worse, So She Made A List"
+    ],
+    "ai": [
+     "Meet the Ultimate Badass Whose Insta Feed Is Pure Inspiration Goals",
+     "This woman is tougher than nails and you need to see her work.",
+     "This everyday hero is kicking major glass, and you need to see her in action.",
+     "She Makes Being Fierce Look Easy, But The Lesson Behind Her Strength Is Inspiring"
+    ],
+    "mixed": [
+     "She Stripped Down To Her Underwear On A Busy Street And Held Up 2 Bags. And Everyone Stared.",
+     "A Woman In Lingerie Is Fighting Back Against Street Harassment, And The Crowd Is Speechless",
+     "Meet the Ultimate Badass Whose Insta Feed Is Pure Inspiration Goals",
+     "This woman is tougher than nails and you need to see her work."
+    ]
+   },
+   "scores": {
+    "She Makes Being Fierce Look Easy, But The Lesson Behind Her Strength Is Inspiring": 3,
+    "This everyday hero is kicking major glass, and you need to see her in action.": 3,
+    "Meet the Ultimate Badass Whose Insta Feed Is Pure Inspiration Goals": 3,
+    "She Stripped Down To Her Underwear On A Busy Street And Held Up 2 Bags. And Everyone Stared.": 8,
+    "She Stands On A Box In Her Lingerie Holding A List Of The Things They Said To Her. Bad. Ass.": 7,
+    "A Woman In Lingerie Is Fighting Back Against Street Harassment, And The Crowd Is Speechless": 9,
+    "She Was Tired Of Being Harassed, Catcalled And Worse, So She Made A List": 6,
+    "This woman is tougher than nails and you need to see her work.": 3
+   }
+  }
+ ]
+}

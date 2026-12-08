@@ -1,4 +1,4 @@
-// The organizer's page: 6 steps from brand card to images.
+// The organizer's page: 6 steps from brand card to poster.
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../../api.js';
@@ -6,11 +6,11 @@ import { Alert, Button, ConfirmDialog } from '../../components/ui.jsx';
 import { plural } from '../../lib/format.js';
 import BrandStep from '../brand/BrandStep.jsx';
 import { hasBrandCard } from '../brand/BrandCardView.jsx';
-import ImagesStep from '../images/ImagesStep.jsx';
 import IdeasStep from '../ideas/IdeasStep.jsx';
 import SourceTag from '../ideas/SourceTag.jsx';
 import MomentStep from '../moment/MomentStep.jsx';
 import { hasMoment } from '../moment/MomentView.jsx';
+import PosterStudio from '../poster/PosterStudio.jsx';
 import Top10Step from '../top10/Top10Step.jsx';
 import StepBar from './StepBar.jsx';
 import WinnerStep from './WinnerStep.jsx';
@@ -88,7 +88,7 @@ export default function OrganizerFlow({ campaign, onChanged }) {
     'step-ideas': list.length > 0,
     'step-top10': list.some((i) => i.shortlisted),
     'step-winner': Boolean(campaign.winner),
-    'step-images': Boolean(campaign.winner_image),
+    'step-poster': Boolean(campaign.poster),
   };
 
   return (
@@ -100,8 +100,8 @@ export default function OrganizerFlow({ campaign, onChanged }) {
       <MomentStep campaign={campaign} onSaved={onChanged} />
       <IdeasStep campaign={campaign} ideas={list} decided={decided} onIdeas={setIdeas} />
       <Top10Step campaign={campaign} ideas={list} judge={judge} decided={decided} onIdeas={setIdeas} onPick={setChoice} onChanged={onChanged} />
-      <WinnerStep campaign={campaign} onUndo={() => setUndoOpen(true)} />
-      <ImagesStep campaign={campaign} onChosen={onChanged} />
+      <WinnerStep campaign={campaign} onUndo={() => setUndoOpen(true)} onChanged={onChanged} />
+      <PosterStudio campaign={campaign} onChanged={onChanged} />
 
       <div className="danger-zone">
         <Button variant="danger-ghost" size="small" onClick={() => setDeleteOpen(true)}>
@@ -138,7 +138,7 @@ export default function OrganizerFlow({ campaign, onChanged }) {
         onConfirm={undoWinner}
         onCancel={() => setUndoOpen(false)}
       >
-        <p>Its pictures are removed too. Then pick again from the Top 10.</p>
+        <p>Its poster and artwork are removed too. Then pick again from the Top 10.</p>
       </ConfirmDialog>
 
       <ConfirmDialog

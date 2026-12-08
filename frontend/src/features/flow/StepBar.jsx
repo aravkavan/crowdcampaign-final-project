@@ -5,7 +5,7 @@ export const STEPS = [
   { id: 'step-ideas', label: 'Ideas' },
   { id: 'step-top10', label: 'Top 10' },
   { id: 'step-winner', label: 'Winner' },
-  { id: 'step-images', label: 'Images' },
+  { id: 'step-poster', label: 'Poster' },
 ];
 
 export default function StepBar({ done }) {

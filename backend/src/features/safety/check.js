@@ -18,6 +18,10 @@ const SKIP = new Set([
   'about', 'their', 'there', 'other', 'never', 'things', 'brand', 'brands', 'marketing', 'without', 'jokes', 'names',
   'faces', 'logos', 'people', 'celebrities', 'celebrity', 'famous', 'teams', 'tragedy', 'politics', 'religion', 'anyone',
   'should', 'could', 'using', 'mocking', 'stunts', 'deals',
+  // Who a campaign is for: "Pressure students about grades" must not flag every idea that
+  // mentions students (found by the Dec 7 test campaign).
+  'students', 'student', 'customers', 'customer', 'friends', 'families', 'parents', 'adults', 'shoppers', 'buyers',
+  'guests', 'visitors', 'locals', 'followers', 'audience', 'children', 'teens', 'users',
 ]);
 
 // "No alcohol tie-ins" -> ["alcohol", "tie-ins"]: the words worth matching.

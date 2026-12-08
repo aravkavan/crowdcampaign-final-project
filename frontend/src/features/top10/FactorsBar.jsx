@@ -1,9 +1,7 @@
-// What ideas are scored on: the 4 usual scores + up to 3 brand factors (AI-suggested, editable).
+// Brand factors: up to 3, added by a person or suggested by the AI, and always editable.
 import { useState } from 'react';
 import { api } from '../../api.js';
 import { Alert, Button } from '../../components/ui.jsx';
-
-const BASE = ['Creativity', 'Fits brand & moment', 'Doable', 'Reach'];
 
 export default function FactorsBar({ campaign, onChanged, disabled }) {
   const factors = campaign.score_factors ?? [];
@@ -32,15 +30,14 @@ export default function FactorsBar({ campaign, onChanged, disabled }) {
 
   return (
     <div className="factors">
-      <div className="factors-row">
-        <span className="factors-label">Scored on</span>
-        {BASE.map((name) => (
-          <span key={name} className="factor-chip">{name}</span>
-        ))}
-        {factors.map((name) => (
-          <span key={name} className="factor-chip factor-brand">{name}</span>
-        ))}
-      </div>
+      {factors.length ? (
+        <div className="factors-row">
+          <span className="factors-label">Scored on</span>
+          {factors.map((name) => (
+            <span key={name} className="factor-chip factor-brand">{name}</span>
+          ))}
+        </div>
+      ) : null}
       {editing ? (
         <div className="factors-edit">
           {[0, 1, 2].map((n) => (

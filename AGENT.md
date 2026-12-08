@@ -1,6 +1,6 @@
 # AGENT.md: the CrowdCampaign market-intel tracker
 
-The tracker researches each campaign listed in `config.yaml` (three CrowdCampaign demo briefs), keeps the top K = 5 recent developments for each with sources and on every later run reports what is new since the last one. The loop is hand written in `tracker/agent.py`. Its memory lives in the app's PostgreSQL database and is reached only through the app's API (`/api/tracker/*`). Results appear on the app's Market intel page and on each campaign's page.
+The tracker researches each campaign listed in `config.yaml` (three CrowdCampaign demo briefs), keeps the top K = 5 recent developments for each with sources and on every later run reports what is new since the last one. The loop is hand written in `tracker/agent.py`. Its memory lives in the app's PostgreSQL database and is reached only through the app's API (`/api/tracker/*`). Each run writes `reports/runN.md`, and the app's trend finder (step 2) builds on the latest findings for each campaign.
 
 ## 1. Workflow vs. agent
 

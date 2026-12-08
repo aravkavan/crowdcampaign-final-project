@@ -27,6 +27,7 @@ export function createApp() {
       origin: (origin, done) => done(null, !origin || config.corsOrigins.includes(origin)),
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
       allowedHeaders: ['Content-Type', 'Authorization'],
+      exposedHeaders: ['Content-Disposition'], // so the CSV download keeps its file name
       maxAge: 600, // browsers may reuse a preflight answer for 10 minutes
     }),
   );
@@ -37,7 +38,8 @@ export function createApp() {
   app.use(express.json({ limit: '100kb' }));
 
   // One line per request in the terminal. Bodies are never logged: they contain passwords.
-  app.use((req, res, next) => {
+  // (The test-campaign script turns this off to keep its own output readable.)
+  if (process.env.CROWDCAMPAIGN_QUIET !== '1') app.use((req, res, next) => {
     const started = Date.now();
     res.on('finish', () => {
       console.log(`${req.method} ${req.originalUrl} -> ${res.statusCode} (${Date.now() - started} ms)`);

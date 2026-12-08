@@ -1,0 +1,82 @@
+{
+ "iteration": 9,
+ "question": "Do AI people with a good track record vote better?",
+ "run_at": "2026-11-30T23:42:08-05:00",
+ "dry_run": false,
+ "settings": {
+  "splits": 500,
+  "seed": 7,
+  "weight": "log-odds of training accuracy, min 0"
+ },
+ "pairs": 40,
+ "splits": 500,
+ "graded_accuracy": 65.0,
+ "equal_accuracy": 52.9,
+ "difference": 12.0,
+ "difference_range": [
+  -2.5,
+  27.5
+ ],
+ "readers": [
+  {
+   "name": "Carlos",
+   "pairs": 40,
+   "right_pct": 72.5
+  },
+  {
+   "name": "Maya",
+   "pairs": 40,
+   "right_pct": 67.5
+  },
+  {
+   "name": "Grace",
+   "pairs": 40,
+   "right_pct": 62.5
+  },
+  {
+   "name": "Tom",
+   "pairs": 40,
+   "right_pct": 62.5
+  },
+  {
+   "name": "Lily",
+   "pairs": 40,
+   "right_pct": 60.0
+  },
+  {
+   "name": "Rosa",
+   "pairs": 40,
+   "right_pct": 55.0
+  },
+  {
+   "name": "Hannah",
+   "pairs": 40,
+   "right_pct": 47.5
+  },
+  {
+   "name": "Marcus",
+   "pairs": 40,
+   "right_pct": 42.5
+  },
+  {
+   "name": "Jake",
+   "pairs": 40,
+   "right_pct": 37.5
+  },
+  {
+   "name": "Aisha",
+   "pairs": 40,
+   "right_pct": 37.5
+  },
+  {
+   "name": "Dev",
+   "pairs": 40,
+   "right_pct": 35.0
+  },
+  {
+   "name": "Brian",
+   "pairs": 40,
+   "right_pct": 30.0
+  }
+ ]
+}

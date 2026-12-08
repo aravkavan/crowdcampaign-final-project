@@ -68,3 +68,28 @@ export async function api(path, { method = 'GET', body } = {}) {
 export function imageSrc(path) {
   return path ? `${API_URL}${path}` : '';
 }
+
+// Downloads a file that needs the login token (the CSV export) and saves it under the
+// server's file name.
+export async function downloadFile(path, fallbackName) {
+  const token = getToken();
+  let res;
+  try {
+    res = await fetch(`${API_URL}${path}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+  } catch {
+    throw new ApiError(0, `Can’t reach the server at ${API_URL}. Is the backend running?`);
+  }
+  if (!res.ok) {
+    const data = await res.json().catch(() => null);
+    throw new ApiError(res.status, data?.error ?? `Download failed (${res.status}).`);
+  }
+  const name = /filename="([^"]+)"/.exec(res.headers.get('Content-Disposition') ?? '')?.[1] ?? fallbackName;
+  const url = URL.createObjectURL(await res.blob());
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30_000);
+}

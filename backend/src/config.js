@@ -25,6 +25,11 @@ function list(value, fallback) {
   return items.length ? items : fallback;
 }
 
+function wholeNumber(value, fallback) {
+  const number = Number.parseInt(value ?? '', 10);
+  return Number.isInteger(number) && number >= 0 ? number : fallback;
+}
+
 function positiveInt(value, fallback) {
   const number = Number.parseInt(value ?? '', 10);
   return Number.isInteger(number) && number > 0 ? number : fallback;
@@ -80,15 +85,42 @@ export const config = {
     geminiKey: process.env.GEMINI_API_KEY?.trim() ?? '',
     geminiModel: process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite',
     timeoutMs: positiveInt(process.env.AI_TIMEOUT_SECONDS, 45) * 1000,
+    // Most AI calls the app sends in any minute. Gemini's free tier allows 15; 14 leaves room.
+    // Extra calls wait their turn instead of being refused. 0 = no limit.
+    rpm: wholeNumber(process.env.AI_RPM, 14),
     // Only change these to point at a test server.
     geminiUrl: process.env.GEMINI_API_URL?.trim() || 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+  },
+
+  // AI agents: how many write at the same time (higher = faster, but free tiers rate-limit).
+  agents: {
+    parallel: Math.min(8, positiveInt(process.env.AGENT_PARALLEL, 4)),
+  },
+
+  // AI judge: how many times each idea is scored, in a different shuffled order each time.
+  // 2 (default) cancels most "first in the list" bias and shows how sure the judge is.
+  judge: {
+    runs: Math.min(3, positiveInt(process.env.JUDGE_RUNS, 2)),
+  },
+
+  // Trend finder web search (optional). Without a key, trends come from the market-intel
+  // tracker's saved findings and the AI's own knowledge, and are labelled that way.
+  search: {
+    tavilyKey: process.env.TAVILY_API_KEY?.trim() ?? '',
+    tavilyUrl: process.env.TAVILY_API_URL?.trim() || 'https://api.tavily.com',
   },
 
   // Image maker (optional). Without both values the app shows labelled placeholders.
   images: {
     accountId: process.env.CLOUDFLARE_ACCOUNT_ID?.trim() ?? '',
     apiToken: process.env.CLOUDFLARE_API_TOKEN?.trim() ?? '',
-    model: process.env.CLOUDFLARE_IMAGE_MODEL?.trim() || '@cf/black-forest-labs/flux-1-schnell',
+    // FLUX.2 [klein] 4B (Jan 2026): free within Cloudflare's 10,000 daily neurons (about 95
+    // pictures a day), and newer than FLUX.1 schnell (2024), which is the automatic backup.
+    // Bigger models (FLUX.2 klein 9B, Leonardo Lucid Origin, Phoenix) cost 13 to 25 times more:
+    // only 3 to 7 free pictures a day.
+    model: process.env.CLOUDFLARE_IMAGE_MODEL?.trim() || '@cf/black-forest-labs/flux-2-klein-4b',
+    // Only for FLUX.1 schnell (FLUX.2 klein's steps are fixed).
+    steps: Math.min(8, positiveInt(process.env.CLOUDFLARE_IMAGE_STEPS, 8)),
     apiUrl: process.env.CLOUDFLARE_API_URL?.trim() || 'https://api.cloudflare.com/client/v4',
     timeoutMs: positiveInt(process.env.IMAGE_TIMEOUT_SECONDS, 60) * 1000,
   },

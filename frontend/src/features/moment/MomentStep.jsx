@@ -1,9 +1,11 @@
-// Step 2: the moment (context card): where, who, when, what's happening. AI can find one.
+// Step 2: the moment (context card): where, who, when, what's happening. AI can find one,
+// and the trend finder below can turn a trend into the moment.
 import { useState } from 'react';
 import { api } from '../../api.js';
 import { Alert, Button, Field } from '../../components/ui.jsx';
 import Step from '../flow/Step.jsx';
 import MomentView, { MOMENT_FIELDS, hasMoment } from './MomentView.jsx';
+import TrendsPanel from './TrendsPanel.jsx';
 
 export default function MomentStep({ campaign, onSaved }) {
   const context = campaign.context ?? {};
@@ -95,7 +97,10 @@ export default function MomentStep({ campaign, onSaved }) {
           </div>
         </form>
       ) : (
-        <MomentView context={context} showSource />
+        <>
+          <MomentView context={context} showSource />
+          <TrendsPanel campaign={campaign} onSaved={onSaved} />
+        </>
       )}
     </Step>
   );

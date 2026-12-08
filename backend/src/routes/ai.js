@@ -4,20 +4,20 @@ import { Router } from 'express';
 import { query, withTransaction } from '../db.js';
 import { requireAuth } from '../auth/requireAuth.js';
 import { HttpError, bodyOf } from '../lib/http.js';
-import { describeJudge, evaluateIdeas } from '../ai/evaluator.js';
+import { describeJudge, evaluateIdeas, offlineJudge } from '../ai/evaluator.js';
 import { checkCampaignIdeas } from '../features/safety/store.js';
 import { SHORTLIST_SIZE, rankedSubmissions } from '../services/submissions.js';
 import { loadCampaign, requireOrganizer } from './campaigns.js';
 
 export const aiRouter = Router();
 
-async function saveScores(results) {
+export async function saveScores(results) {
   await withTransaction(async (client) => {
     for (const r of results) {
       await client.query(
         `INSERT INTO evaluations
-           (submission_id, creativity, relevance, feasibility, marketing_potential, overall, summary, method, factor_scores)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+           (submission_id, creativity, relevance, feasibility, marketing_potential, overall, summary, method, factor_scores, runs, spread)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
          ON CONFLICT (submission_id) DO UPDATE SET
            creativity = EXCLUDED.creativity,
            relevance = EXCLUDED.relevance,
@@ -27,8 +27,10 @@ async function saveScores(results) {
            summary = EXCLUDED.summary,
            method = EXCLUDED.method,
            factor_scores = EXCLUDED.factor_scores,
+           runs = EXCLUDED.runs,
+           spread = EXCLUDED.spread,
            evaluated_at = now()`,
-        [r.submission_id, r.creativity, r.relevance, r.feasibility, r.marketing_potential, r.overall, r.summary, r.method, JSON.stringify(r.factor_scores ?? [])],
+        [r.submission_id, r.creativity ?? null, r.relevance ?? null, r.feasibility ?? null, r.marketing_potential ?? null, r.overall, r.summary, r.method, JSON.stringify(r.factor_scores ?? []), r.runs ?? 1, r.spread ?? null],
       );
     }
   });
@@ -39,11 +41,17 @@ aiRouter.get('/ai/status', requireAuth, (req, res) => {
   res.json(describeJudge());
 });
 
-// POST /api/campaigns/:id/evaluate  { force?: true } -> organizer (or admin) only.
+// POST /api/campaigns/:id/evaluate  { force?: true, mode?: 'ai' | 'offline' } -> organizer (or admin) only.
 // Scores ideas that have no score yet, or re-ranks all of them with force: true
-// (for example after changing the brand factors).
+// (for example after changing the brand factors). mode 'offline' uses the keyword heuristic
+// (no AI calls), for when the free AI is out of requests or the organizer just wants it.
 campaignsAiRoute('post', '/campaigns/:id/evaluate', async (req, res, campaign) => {
+  // Ideas are scored only on the campaign's brand factors, so there must be at least one.
+  if (!campaign.score_factors?.length) {
+    throw new HttpError(400, 'Add at least one brand factor first (type them, or press “Add brand factors (AI)”), then rank.');
+  }
   const force = bodyOf(req).force === true;
+  const offline = bodyOf(req).mode === 'offline';
   // Step 1: the safety check (fast, no AI). Blocked ideas are never scored or ranked.
   const safety = await checkCampaignIdeas(campaign);
   const { rows: pending } = await query(
@@ -56,7 +64,7 @@ campaignsAiRoute('post', '/campaigns/:id/evaluate', async (req, res, campaign) =
       ORDER BY s.created_at`,
     [campaign.id, force],
   );
-  const judge = describeJudge();
+  const judge = offline ? offlineJudge() : describeJudge();
   const safetyNote = safety.blocked ? ` Safety check blocked ${safety.blocked}.` : '';
   if (!pending.length) {
     return res.json({
@@ -69,13 +77,13 @@ campaignsAiRoute('post', '/campaigns/:id/evaluate', async (req, res, campaign) =
     });
   }
 
-  const { results, failures } = await evaluateIdeas(campaign, pending);
+  const { results, failures } = await evaluateIdeas(campaign, pending, { offline });
   if (!results.length) {
     // Total failure: nothing was changed, and the rest of the app is unaffected.
     throw new HttpError(
       502,
       `The AI judge is unavailable right now (${failures[0]?.error ?? 'unknown error'}). ` +
-        'Nothing was changed. You can still read every idea and pick a winner yourself.',
+        'Nothing was changed. Press "Offline" to score without AI, or pick a winner yourself.',
     );
   }
   await saveScores(results);

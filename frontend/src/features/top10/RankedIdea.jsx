@@ -1,16 +1,24 @@
-// One idea in the Top 10: rank, title, who gave it, score, reason, and "Pick as winner".
+// One idea in the Top 10: rank, title, who gave it, score, trust, reason, and "Pick as winner".
+// In merge mode it gets a tick box instead.
 import { useState } from 'react';
 import { Button, ScoreBar } from '../../components/ui.jsx';
 import { judgeName } from '../../lib/format.js';
 import SourceTag from '../ideas/SourceTag.jsx';
 import SafetyTag from './SafetyTag.jsx';
+import { AudienceDetails, AudienceTag, TrustTag } from './TrustTag.jsx';
 
-export default function RankedIdea({ idea, canPick, onPick }) {
+export default function RankedIdea({ idea, canPick, onPick, merging = false, selected = false, onToggle }) {
   const [open, setOpen] = useState(false);
   const e = idea.evaluation;
   return (
-    <li className={`entry ${idea.is_winner ? 'entry-winner' : ''} ${open ? 'entry-open' : ''}`}>
-      <span className="entry-rank" aria-label={`Rank ${idea.rank}`}>{idea.rank}</span>
+    <li className={`entry ${idea.is_winner ? 'entry-winner' : ''} ${open ? 'entry-open' : ''} ${selected ? 'entry-selected' : ''}`}>
+      {merging ? (
+        <label className="entry-rank entry-check">
+          <input type="checkbox" checked={selected} onChange={onToggle} aria-label={`Merge “${idea.title}”`} />
+        </label>
+      ) : (
+        <span className="entry-rank" aria-label={`Rank ${idea.rank}`}>{idea.rank}</span>
+      )}
       <div className="entry-body">
         <div className="entry-top">
           <div>
@@ -18,6 +26,8 @@ export default function RankedIdea({ idea, canPick, onPick }) {
             <div className="entry-tags">
               <SourceTag author={idea.author} origin={idea.origin} />
               <SafetyTag safety={idea.safety} />
+              <TrustTag trust={idea.trust} />
+              <AudienceTag audience={idea.audience} />
             </div>
           </div>
           <p className="entry-overall">
@@ -31,15 +41,12 @@ export default function RankedIdea({ idea, canPick, onPick }) {
         {open ? (
           <>
             <div className="entry-scores">
-              <ScoreBar label="Creativity" value={e.creativity} />
-              <ScoreBar label="Fits brand & moment" value={e.relevance} />
-              <ScoreBar label="Doable" value={e.feasibility} />
-              <ScoreBar label="Reach" value={e.marketing_potential} />
               {(e.factors ?? []).map((f) => (
                 <ScoreBar key={f.name} label={f.name} value={f.score} />
               ))}
             </div>
             <p className="entry-text">{idea.content}</p>
+            <AudienceDetails audience={idea.audience} trust={idea.trust} />
           </>
         ) : null}
         <div className="entry-actions">
@@ -47,7 +54,7 @@ export default function RankedIdea({ idea, canPick, onPick }) {
             {open ? 'Show less' : 'Read the idea'}
           </button>
           {idea.is_winner ? <span className="won-tag">Winner</span> : null}
-          {!idea.is_winner && canPick ? (
+          {!idea.is_winner && canPick && !merging ? (
             <Button variant="secondary" size="small" onClick={onPick}>
               Pick as winner
             </Button>

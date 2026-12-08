@@ -73,3 +73,9 @@ export function scoreFactorsOffline(idea, factorNames) {
     return clamp(4 + 2 * hits + budget);
   });
 }
+
+// The offline judge's one-line reason, in plain words.
+export function offlineSummary(idea) {
+  const length = words(`${idea.title} ${idea.content}`).length;
+  return `Keyword check: how often the idea's ${length} words match each brand factor's key words.`;
+}

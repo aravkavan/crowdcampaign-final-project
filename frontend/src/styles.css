@@ -765,6 +765,11 @@ code {
   font-size: 0.925rem;
 }
 
+.brief-owner {
+  font-weight: 400;
+  color: var(--muted);
+}
+
 .brief-title {
   margin-top: 2px;
   font-size: 1.45rem;

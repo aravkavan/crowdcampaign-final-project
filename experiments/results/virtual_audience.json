@@ -1,0 +1,896 @@
+{
+ "iteration": 6,
+ "question": "Do the virtual audience and the trust score agree with real readers?",
+ "run_at": "2026-11-30T23:37:54-05:00",
+ "model": "gemini:gemini-3.5-flash-lite",
+ "dry_run": false,
+ "partial": null,
+ "trust_uses_judge": true,
+ "settings": {
+  "pairs": 40,
+  "audience": 12,
+  "sure_votes": 9,
+  "seed": 7
+ },
+ "pairs": 40,
+ "audience_size": 12,
+ "accuracy": 52.5,
+ "ci": [
+  37.5,
+  67.1
+ ],
+ "single_reader_accuracy": 50.8,
+ "by_trust": {
+  "high": {
+   "n": 12,
+   "accuracy": 58.3
+  },
+  "medium": {
+   "n": 20,
+   "accuracy": 60.0
+  },
+  "low": {
+   "n": 8,
+   "accuracy": 25.0
+  }
+ },
+ "ai_calls": 48,
+ "rows": [
+  {
+   "id": "52fd18ada0678d52db000041:5332b8",
+   "readers": 12,
+   "for_winner": 12,
+   "right": 1.0,
+   "level": "high"
+  },
+  {
+   "id": "53f7891a2193c57c2b000021:53f72e",
+   "readers": 12,
+   "for_winner": 11,
+   "right": 1.0,
+   "level": "high"
+  },
+  {
+   "id": "546e2ce926714c856600004f:546e30",
+   "readers": 12,
+   "for_winner": 7,
+   "right": 1.0,
+   "level": "medium"
+  },
+  {
+   "id": "516f2cc68d86850002016cc6:5332ba",
+   "readers": 12,
+   "for_winner": 7,
+   "right": 1.0,
+   "level": "medium"
+  },
+  {
+   "id": "51bfb057b3f46d5245002ba5:5332bc",
+   "readers": 12,
+   "for_winner": 8,
+   "right": 1.0,
+   "level": "low"
+  },
+  {
+   "id": "5365553fd5854b9527000017:536553",
+   "readers": 12,
+   "for_winner": 2,
+   "right": 0.0,
+   "level": "medium"
+  },
+  {
+   "id": "53062e468fa4eea2a0000016:5332f8",
+   "readers": 12,
+   "for_winner": 8,
+   "right": 1.0,
+   "level": "medium"
+  },
+  {
+   "id": "5405ceef4ca493a260000003:5405ce",
+   "readers": 12,
+   "for_winner": 8,
+   "right": 1.0,
+   "level": "medium"
+  },
+  {
+   "id": "5489ff4f3766360021010000:5489be",
+   "readers": 12,
+   "for_winner": 6,
+   "right": 0.5,
+   "level": "medium"
+  },
+  {
+   "id": "544f97f464ab56866e000032:544e6f",
+   "readers": 12,
+   "for_winner": 2,
+   "right": 0.0,
+   "level": "medium"
+  },
+  {
+   "id": "537b2d94b698c54136000038:537a30",
+   "readers": 12,
+   "for_winner": 2,
+   "right": 0.0,
+   "level": "high"
+  },
+  {
+   "id": "53ad794452a102cc55000045:53ad78",
+   "readers": 12,
+   "for_winner": 4,
+   "right": 0.0,
+   "level": "low"
+  },
+  {
+   "id": "535fb34f20efd9acae000033:53599f",
+   "readers": 12,
+   "for_winner": 11,
+   "right": 1.0,
+   "level": "high"
+  },
+  {
+   "id": "51b644c7d1debbef0500245a:5332b7",
+   "readers": 12,
+   "for_winner": 11,
+   "right": 1.0,
+   "level": "high"
+  },
+  {
+   "id": "53adb24e52a102477100005f:53adc7",
+   "readers": 12,
+   "for_winner": 8,
+   "right": 1.0,
+   "level": "medium"
+  },
+  {
+   "id": "540dc4ed2afe10ecf800002e:540dc2",
+   "readers": 12,
+   "for_winner": 11,
+   "right": 1.0,
+   "level": "medium"
+  },
+  {
+   "id": "5407a7bbad41262517000053:540754",
+   "readers": 12,
+   "for_winner": 6,
+   "right": 0.5,
+   "level": "low"
+  },
+  {
+   "id": "54bf9d246334300025000000:54bf0d",
+   "readers": 12,
+   "for_winner": 8,
+   "right": 1.0,
+   "level": "medium"
+  },
+  {
+   "id": "53c465d976a1349c95000052:5398b5",
+   "readers": 12,
+   "for_winner": 10,
+   "right": 1.0,
+   "level": "medium"
+  },
+  {
+   "id": "53c70155a377818377000094:53c713",
+   "readers": 12,
+   "for_winner": 2,
+   "right": 0.0,
+   "level": "medium"
+  },
+  {
+   "id": "5171a7135f5c190002027134:5332ba",
+   "readers": 12,
+   "for_winner": 6,
+   "right": 0.5,
+   "level": "medium"
+  },
+  {
+   "id": "553faeb2336438001c7f0100:553e44",
+   "readers": 12,
+   "for_winner": 6,
+   "right": 0.5,
+   "level": "low"
+  },
+  {
+   "id": "53dac82ace6a426216000023:53d956",
+   "readers": 12,
+   "for_winner": 5,
+   "right": 0.0,
+   "level": "low"
+  },
+  {
+   "id": "55084a5b353831001c160000:550826",
+   "readers": 12,
+   "for_winner": 8,
+   "right": 1.0,
+   "level": "medium"
+  },
+  {
+   "id": "547e21c46161330012150000:547e18",
+   "readers": 12,
+   "for_winner": 4,
+   "right": 0.0,
+   "level": "low"
+  },
+  {
+   "id": "543332234ad3214e75000019:543331",
+   "readers": 12,
+   "for_winner": 4,
+   "right": 0.0,
+   "level": "medium"
+  },
+  {
+   "id": "534d1fe682aa7862c9000006:534d1e",
+   "readers": 12,
+   "for_winner": 10,
+   "right": 1.0,
+   "level": "high"
+  },
+  {
+   "id": "54e6453262353400284c0000:54e641",
+   "readers": 12,
+   "for_winner": 6,
+   "right": 0.5,
+   "level": "medium"
+  },
+  {
+   "id": "536a71084e2f5acb40000004:536a6f",
+   "readers": 12,
+   "for_winner": 6,
+   "right": 0.5,
+   "level": "medium"
+  },
+  {
+   "id": "546ff5410e78bdd64600000f:546ff5",
+   "readers": 12,
+   "for_winner": 8,
+   "right": 1.0,
+   "level": "medium"
+  },
+  {
+   "id": "51ad635232390c0509001d57:5332b7",
+   "readers": 12,
+   "for_winner": 5,
+   "right": 0.0,
+   "level": "medium"
+  },
+  {
+   "id": "5432b3a6ae87131e94000014:5432b2",
+   "readers": 12,
+   "for_winner": 2,
+   "right": 0.0,
+   "level": "high"
+  },
+  {
+   "id": "5433e3b6d2cea786b800001a:543306",
+   "readers": 12,
+   "for_winner": 1,
+   "right": 0.0,
+   "level": "low"
+  },
+  {
+   "id": "5402b8cd744b45adb7000001:540152",
+   "readers": 12,
+   "for_winner": 1,
+   "right": 0.0,
+   "level": "high"
+  },
+  {
+   "id": "5395fa8f0e0fa8f43a000001:5390ce",
+   "readers": 12,
+   "for_winner": 3,
+   "right": 0.0,
+   "level": "high"
+  },
+  {
+   "id": "5479c6d63261320024000000:546f6c",
+   "readers": 12,
+   "for_winner": 9,
+   "right": 1.0,
+   "level": "high"
+  },
+  {
+   "id": "53cd6e9e4f32a694d3000078:53cd32",
+   "readers": 12,
+   "for_winner": 11,
+   "right": 1.0,
+   "level": "high"
+  },
+  {
+   "id": "53853f9e8bfffe9b23000007:5386ba",
+   "readers": 12,
+   "for_winner": 2,
+   "right": 0.0,
+   "level": "medium"
+  },
+  {
+   "id": "54165efa3aed35e6ba000039:541600",
+   "readers": 12,
+   "for_winner": 2,
+   "right": 0.0,
+   "level": "low"
+  },
+  {
+   "id": "540dc7a366fb9e7248000034:540e57",
+   "readers": 12,
+   "for_winner": 1,
+   "right": 0.0,
+   "level": "high"
+  }
+ ],
+ "readers": [
+  "Maya",
+  "Jake",
+  "Grace",
+  "Dev",
+  "Rosa",
+  "Tom",
+  "Aisha",
+  "Brian",
+  "Lily",
+  "Marcus",
+  "Hannah",
+  "Carlos"
+ ],
+ "votes": {
+  "52fd18ada0678d52db000041:5332b8": {
+   "Maya": true,
+   "Jake": true,
+   "Grace": true,
+   "Dev": true,
+   "Rosa": true,
+   "Tom": true,
+   "Aisha": true,
+   "Brian": true,
+   "Lily": true,
+   "Marcus": true,
+   "Hannah": true,
+   "Carlos": true
+  },
+  "53f7891a2193c57c2b000021:53f72e": {
+   "Maya": true,
+   "Jake": true,
+   "Grace": true,
+   "Dev": true,
+   "Rosa": true,
+   "Tom": true,
+   "Aisha": false,
+   "Brian": true,
+   "Lily": true,
+   "Marcus": true,
+   "Hannah": true,
+   "Carlos": true
+  },
+  "546e2ce926714c856600004f:546e30": {
+   "Maya": true,
+   "Jake": true,
+   "Grace": true,
+   "Dev": false,
+   "Rosa": true,
+   "Tom": true,
+   "Aisha": true,
+   "Brian": false,
+   "Lily": false,
+   "Marcus": false,
+   "Hannah": false,
+   "Carlos": true
+  },
+  "516f2cc68d86850002016cc6:5332ba": {
+   "Maya": true,
+   "Jake": true,
+   "Grace": true,
+   "Dev": false,
+   "Rosa": false,
+   "Tom": true,
+   "Aisha": true,
+   "Brian": false,
+   "Lily": true,
+   "Marcus": false,
+   "Hannah": false,
+   "Carlos": true
+  },
+  "51bfb057b3f46d5245002ba5:5332bc": {
+   "Maya": true,
+   "Jake": true,
+   "Grace": false,
+   "Dev": true,
+   "Rosa": true,
+   "Tom": true,
+   "Aisha": false,
+   "Brian": true,
+   "Lily": true,
+   "Marcus": true,
+   "Hannah": false,
+   "Carlos": false
+  },
+  "5365553fd5854b9527000017:536553": {
+   "Maya": true,
+   "Jake": false,
+   "Grace": false,
+   "Dev": false,
+   "Rosa": false,
+   "Tom": false,
+   "Aisha": false,
+   "Brian": false,
+   "Lily": false,
+   "Marcus": false,
+   "Hannah": false,
+   "Carlos": true
+  },
+  "53062e468fa4eea2a0000016:5332f8": {
+   "Maya": true,
+   "Jake": false,
+   "Grace": true,
+   "Dev": false,
+   "Rosa": true,
+   "Tom": true,
+   "Aisha": true,
+   "Brian": false,
+   "Lily": true,
+   "Marcus": false,
+   "Hannah": true,
+   "Carlos": true
+  },
+  "5405ceef4ca493a260000003:5405ce": {
+   "Maya": true,
+   "Jake": false,
+   "Grace": true,
+   "Dev": false,
+   "Rosa": true,
+   "Tom": true,
+   "Aisha": true,
+   "Brian": false,
+   "Lily": true,
+   "Marcus": false,
+   "Hannah": true,
+   "Carlos": true
+  },
+  "5489ff4f3766360021010000:5489be": {
+   "Maya": true,
+   "Jake": false,
+   "Grace": true,
+   "Dev": false,
+   "Rosa": true,
+   "Tom": true,
+   "Aisha": false,
+   "Brian": false,
+   "Lily": true,
+   "Marcus": false,
+   "Hannah": false,
+   "Carlos": true
+  },
+  "544f97f464ab56866e000032:544e6f": {
+   "Maya": true,
+   "Jake": false,
+   "Grace": false,
+   "Dev": false,
+   "Rosa": false,
+   "Tom": false,
+   "Aisha": false,
+   "Brian": false,
+   "Lily": false,
+   "Marcus": false,
+   "Hannah": false,
+   "Carlos": true
+  },
+  "537b2d94b698c54136000038:537a30": {
+   "Maya": true,
+   "Jake": false,
+   "Grace": false,
+   "Dev": false,
+   "Rosa": false,
+   "Tom": false,
+   "Aisha": false,
+   "Brian": false,
+   "Lily": false,
+   "Marcus": false,
+   "Hannah": false,
+   "Carlos": true
+  },
+  "53ad794452a102cc55000045:53ad78": {
+   "Maya": true,
+   "Jake": false,
+   "Grace": true,
+   "Dev": false,
+   "Rosa": false,
+   "Tom": false,
+   "Aisha": false,
+   "Brian": false,
+   "Lily": true,
+   "Marcus": false,
+   "Hannah": false,
+   "Carlos": true
+  },
+  "535fb34f20efd9acae000033:53599f": {
+   "Maya": true,
+   "Jake": true,
+   "Grace": true,
+   "Dev": true,
+   "Rosa": true,
+   "Tom": true,
+   "Aisha": true,
+   "Brian": true,
+   "Lily": true,
+   "Marcus": true,
+   "Hannah": true,
+   "Carlos": false
+  },
+  "51b644c7d1debbef0500245a:5332b7": {
+   "Maya": true,
+   "Jake": true,
+   "Grace": true,
+   "Dev": true,
+   "Rosa": true,
+   "Tom": true,
+   "Aisha": true,
+   "Brian": true,
+   "Lily": true,
+   "Marcus": true,
+   "Hannah": true,
+   "Carlos": false
+  },
+  "53adb24e52a102477100005f:53adc7": {
+   "Maya": true,
+   "Jake": true,
+   "Grace": false,
+   "Dev": true,
+   "Rosa": false,
+   "Tom": true,
+   "Aisha": false,
+   "Brian": true,
+   "Lily": false,
+   "Marcus": true,
+   "Hannah": true,
+   "Carlos": true
+  },
+  "540dc4ed2afe10ecf800002e:540dc2": {
+   "Maya": true,
+   "Jake": true,
+   "Grace": true,
+   "Dev": true,
+   "Rosa": true,
+   "Tom": true,
+   "Aisha": true,
+   "Brian": false,
+   "Lily": true,
+   "Marcus": true,
+   "Hannah": true,
+   "Carlos": true
+  },
+  "5407a7bbad41262517000053:540754": {
+   "Maya": true,
+   "Jake": false,
+   "Grace": true,
+   "Dev": false,
+   "Rosa": true,
+   "Tom": true,
+   "Aisha": false,
+   "Brian": true,
+   "Lily": true,
+   "Marcus": false,
+   "Hannah": false,
+   "Carlos": false
+  },
+  "54bf9d246334300025000000:54bf0d": {
+   "Maya": true,
+   "Jake": false,
+   "Grace": true,
+   "Dev": false,
+   "Rosa": true,
+   "Tom": true,
+   "Aisha": true,
+   "Brian": false,
+   "Lily": false,
+   "Marcus": true,
+   "Hannah": true,
+   "Carlos": true
+  },
+  "53c465d976a1349c95000052:5398b5": {
+   "Maya": true,
+   "Jake": true,
+   "Grace": true,
+   "Dev": false,
+   "Rosa": true,
+   "Tom": true,
+   "Aisha": false,
+   "Brian": true,
+   "Lily": true,
+   "Marcus": true,
+   "Hannah": true,
+   "Carlos": true
+  },
+  "53c70155a377818377000094:53c713": {
+   "Maya": false,
+   "Jake": false,
+   "Grace": false,
+   "Dev": false,
+   "Rosa": false,
+   "Tom": true,
+   "Aisha": false,
+   "Brian": false,
+   "Lily": true,
+   "Marcus": false,
+   "Hannah": false,
+   "Carlos": false
+  },
+  "5171a7135f5c190002027134:5332ba": {
+   "Maya": false,
+   "Jake": true,
+   "Grace": true,
+   "Dev": false,
+   "Rosa": false,
+   "Tom": true,
+   "Aisha": true,
+   "Brian": false,
+   "Lily": true,
+   "Marcus": false,
+   "Hannah": false,
+   "Carlos": true
+  },
+  "553faeb2336438001c7f0100:553e44": {
+   "Maya": false,
+   "Jake": true,
+   "Grace": true,
+   "Dev": true,
+   "Rosa": true,
+   "Tom": false,
+   "Aisha": false,
+   "Brian": true,
+   "Lily": false,
+   "Marcus": true,
+   "Hannah": false,
+   "Carlos": false
+  },
+  "53dac82ace6a426216000023:53d956": {
+   "Maya": false,
+   "Jake": false,
+   "Grace": true,
+   "Dev": false,
+   "Rosa": false,
+   "Tom": true,
+   "Aisha": false,
+   "Brian": false,
+   "Lily": true,
+   "Marcus": true,
+   "Hannah": false,
+   "Carlos": true
+  },
+  "55084a5b353831001c160000:550826": {
+   "Maya": true,
+   "Jake": false,
+   "Grace": true,
+   "Dev": true,
+   "Rosa": true,
+   "Tom": false,
+   "Aisha": false,
+   "Brian": true,
+   "Lily": true,
+   "Marcus": false,
+   "Hannah": true,
+   "Carlos": true
+  },
+  "547e21c46161330012150000:547e18": {
+   "Maya": false,
+   "Jake": false,
+   "Grace": true,
+   "Dev": false,
+   "Rosa": false,
+   "Tom": true,
+   "Aisha": false,
+   "Brian": false,
+   "Lily": false,
+   "Marcus": true,
+   "Hannah": false,
+   "Carlos": true
+  },
+  "543332234ad3214e75000019:543331": {
+   "Maya": false,
+   "Jake": false,
+   "Grace": false,
+   "Dev": false,
+   "Rosa": true,
+   "Tom": false,
+   "Aisha": true,
+   "Brian": false,
+   "Lily": true,
+   "Marcus": true,
+   "Hannah": false,
+   "Carlos": false
+  },
+  "534d1fe682aa7862c9000006:534d1e": {
+   "Maya": true,
+   "Jake": true,
+   "Grace": true,
+   "Dev": true,
+   "Rosa": true,
+   "Tom": true,
+   "Aisha": false,
+   "Brian": true,
+   "Lily": false,
+   "Marcus": true,
+   "Hannah": true,
+   "Carlos": true
+  },
+  "54e6453262353400284c0000:54e641": {
+   "Maya": false,
+   "Jake": true,
+   "Grace": true,
+   "Dev": false,
+   "Rosa": true,
+   "Tom": true,
+   "Aisha": false,
+   "Brian": false,
+   "Lily": false,
+   "Marcus": false,
+   "Hannah": true,
+   "Carlos": true
+  },
+  "536a71084e2f5acb40000004:536a6f": {
+   "Maya": true,
+   "Jake": false,
+   "Grace": false,
+   "Dev": true,
+   "Rosa": false,
+   "Tom": true,
+   "Aisha": false,
+   "Brian": false,
+   "Lily": true,
+   "Marcus": true,
+   "Hannah": true,
+   "Carlos": false
+  },
+  "546ff5410e78bdd64600000f:546ff5": {
+   "Maya": true,
+   "Jake": false,
+   "Grace": true,
+   "Dev": false,
+   "Rosa": true,
+   "Tom": true,
+   "Aisha": true,
+   "Brian": false,
+   "Lily": true,
+   "Marcus": false,
+   "Hannah": true,
+   "Carlos": true
+  },
+  "51ad635232390c0509001d57:5332b7": {
+   "Maya": false,
+   "Jake": false,
+   "Grace": true,
+   "Dev": false,
+   "Rosa": true,
+   "Tom": false,
+   "Aisha": false,
+   "Brian": false,
+   "Lily": true,
+   "Marcus": false,
+   "Hannah": true,
+   "Carlos": true
+  },
+  "5432b3a6ae87131e94000014:5432b2": {
+   "Maya": false,
+   "Jake": false,
+   "Grace": false,
+   "Dev": false,
+   "Rosa": false,
+   "Tom": false,
+   "Aisha": false,
+   "Brian": true,
+   "Lily": false,
+   "Marcus": false,
+   "Hannah": false,
+   "Carlos": true
+  },
+  "5433e3b6d2cea786b800001a:543306": {
+   "Maya": true,
+   "Jake": false,
+   "Grace": false,
+   "Dev": false,
+   "Rosa": false,
+   "Tom": false,
+   "Aisha": false,
+   "Brian": false,
+   "Lily": false,
+   "Marcus": false,
+   "Hannah": false,
+   "Carlos": false
+  },
+  "5402b8cd744b45adb7000001:540152": {
+   "Maya": false,
+   "Jake": false,
+   "Grace": false,
+   "Dev": false,
+   "Rosa": false,
+   "Tom": false,
+   "Aisha": false,
+   "Brian": false,
+   "Lily": false,
+   "Marcus": false,
+   "Hannah": false,
+   "Carlos": true
+  },
+  "5395fa8f0e0fa8f43a000001:5390ce": {
+   "Maya": false,
+   "Jake": false,
+   "Grace": false,
+   "Dev": false,
+   "Rosa": false,
+   "Tom": false,
+   "Aisha": true,
+   "Brian": false,
+   "Lily": true,
+   "Marcus": true,
+   "Hannah": false,
+   "Carlos": false
+  },
+  "5479c6d63261320024000000:546f6c": {
+   "Maya": true,
+   "Jake": false,
+   "Grace": true,
+   "Dev": true,
+   "Rosa": true,
+   "Tom": true,
+   "Aisha": true,
+   "Brian": false,
+   "Lily": true,
+   "Marcus": false,
+   "Hannah": true,
+   "Carlos": true
+  },
+  "53cd6e9e4f32a694d3000078:53cd32": {
+   "Maya": true,
+   "Jake": true,
+   "Grace": true,
+   "Dev": true,
+   "Rosa": true,
+   "Tom": true,
+   "Aisha": true,
+   "Brian": false,
+   "Lily": true,
+   "Marcus": true,
+   "Hannah": true,
+   "Carlos": true
+  },
+  "53853f9e8bfffe9b23000007:5386ba": {
+   "Maya": true,
+   "Jake": false,
+   "Grace": false,
+   "Dev": false,
+   "Rosa": false,
+   "Tom": false,
+   "Aisha": false,
+   "Brian": false,
+   "Lily": false,
+   "Marcus": false,
+   "Hannah": false,
+   "Carlos": true
+  },
+  "54165efa3aed35e6ba000039:541600": {
+   "Maya": false,
+   "Jake": false,
+   "Grace": false,
+   "Dev": true,
+   "Rosa": false,
+   "Tom": false,
+   "Aisha": false,
+   "Brian": false,
+   "Lily": false,
+   "Marcus": false,
+   "Hannah": true,
+   "Carlos": false
+  },
+  "540dc7a366fb9e7248000034:540e57": {
+   "Maya": false,
+   "Jake": false,
+   "Grace": false,
+   "Dev": false,
+   "Rosa": false,
+   "Tom": false,
+   "Aisha": false,
+   "Brian": false,
+   "Lily": false,
+   "Marcus": false,
+   "Hannah": false,
+   "Carlos": true
+  }
+ }
+}

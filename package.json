@@ -5,7 +5,7 @@
   "scripts": {
     "setup": "node tools/setup.mjs",
     "start": "node tools/start.mjs",
-    "reset-demo": "cd backend && npm run reset-demo"
+    "fresh-demo": "cd backend && npm run fresh-demo"
   },
   "engines": {
     "node": ">=20"

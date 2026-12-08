@@ -11,6 +11,10 @@ dist/
 # The tracker's API keys (model, search) live here
 tracker/.env
 
+# Experiments: cached AI replies (re-created when you run them) and dry runs (not real results)
+experiments/cache/
+experiments/results/*.dryrun.json
+
 # Python
 .venv/
 venv/

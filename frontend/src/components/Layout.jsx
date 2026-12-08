@@ -22,7 +22,9 @@ export default function Layout({ children }) {
               Home
             </NavLink>
             <NavLink to="/campaigns">Campaigns</NavLink>
-            <NavLink to="/intel">Market intel</NavLink>
+            <NavLink to="/ai-people">AI people</NavLink>
+            <NavLink to="/scoreboard">Scoreboard</NavLink>
+            <NavLink to="/results">Results</NavLink>
           </nav>
           <div className="topbar-actions">
             <Link to="/campaigns/new" className="btn btn-primary btn-small">

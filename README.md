@@ -1,10 +1,12 @@
 # CrowdCampaign: final project
 
-**AI-assisted crowdsourced marketing.** Brands and organizers post a marketing brief with a deadline and a prize. Anyone with an account can pitch one idea per campaign. An AI judge scores every idea on creativity, relevance, feasibility and marketing potential, and recommends a top-ten shortlist. **The organizer, a person, always picks the winner.** The AI never can.
+**AI-assisted crowdsourced marketing.** Brands and organizers post a marketing brief with a deadline and a prize. Anyone with an account can pitch one idea per campaign. An AI judge scores every idea on the campaign's brand factors (1 to 3, typed by the organizer or suggested by the AI, always editable), and recommends a top-ten shortlist. **The organizer, a person, always picks the winner.** The AI never can.
 
-**Market intel.** A research agent written from scratch in Python tracks what is happening around each campaign: competitor launches, notable marketing campaigns, trends. It finds the top K developments with sources, and every later run reports what's new since the last one. The results appear inside the app, on a **Market intel** page and on each campaign's page, so people pitching ideas build on what's current instead of repeating it.
+**Market intel.** A research agent written from scratch in Python tracks what is happening around each campaign: competitor launches, notable marketing campaigns, trends. It finds the top K developments with sources, and every later run reports what's new since the last one. Its findings are saved through the app's API and written to `reports/runN.md`, and the trend finder (step 2) builds on them, so ideas start from what's current. (The separate Market intel page was taken out of the final version to keep the app focused; the **AI people** page took its place in the menu.)
 
-**The 6-step flow.** A 6-step flow on each campaign: brand card, moment card, AI persona ideas next to people's, a safety check, the AI Top 10, a human-picked winner, and 4 AI pictures of the winner. See the next section.
+**The 6-step flow.** A 6-step flow on each campaign: brand card, moment card (with a trend finder), AI persona ideas next to people's (with **Fill the gaps** and a live **idea map**), a safety check, the AI Top 10 (with a virtual audience, trust scores and merging), a human-picked winner (with "Improve with AI" and a final check), and a **poster studio** for the winner. See the next section. Each campaign also has an **Insights** tab (charts, CSV download) and a printable **brand report**. A **Scoreboard** ranks whose ideas make it, and a **Results** page shows every number in one place, with a button that runs all the experiments.
+
+**Free AI only.** Text: Gemini's free tier. Poster artwork: Cloudflare's free FLUX.2 [klein] 4B (about 95 pictures a day). Web search: Tavily's free plan. No paid key is needed anywhere, and every step still works (clearly labelled) with no keys at all.
 
 The CSCI-GA.2630 final project. It grew from two earlier parts: the full-stack app (registration, login, token authentication, account management, data that survives restarts) and the market-intel tracker (its own agent loop, budgets, failure handling, guardrails, memory between runs, provenance).
 
@@ -13,7 +15,7 @@ Register / Log in  ->  Browse campaigns  ->  Open a brief  ->  Submit an idea
       ->  AI scores ideas  ->  Top 10 shortlist  ->  Organizer reviews  ->  Organizer picks the winner
 
 python -m tracker run  ->  search -> fetch -> observe -> decide -> synthesize (per campaign)
-      ->  saved through the API  ->  Market intel page + a box on each campaign page
+      ->  saved through the API  ->  reports/runN.md + the trend finder (step 2)
 ```
 
 | Part | Technology |
@@ -23,11 +25,11 @@ python -m tracker run  ->  search -> fetch -> observe -> decide -> synthesize (p
 | Frontend | React 19 + Vite 6 + React Router 7, port **5173** |
 | Passwords | scrypt (built into Node), OWASP parameters |
 | Auth | Bearer tokens (JWT, HMAC-SHA256), 2-hour expiry |
-| AI judge (optional) | Claude or Gemini; clearly labelled offline estimate without a key |
+| AI (optional, free) | Gemini free tier (`gemini-3.5-flash-lite`); clearly labelled offline estimate without a key. A Claude key works too but is paid and not needed |
 | Market intel tracker | Python 3.10+, own agent loop (no agent framework), `requests` + `PyYAML` only |
 | Tracker model | Gemini (`gemini-3.5-flash-lite`, free tier) or Groq (`openai/gpt-oss-120b`), any OpenAI-compatible API |
 | Tracker search | [Tavily](https://tavily.com) (free plan: 1,000 credits a month; 1 credit per basic search) |
-| Pictures (final project) | Cloudflare Workers AI, FLUX.1 [schnell] (free daily allowance); labelled placeholders without a key |
+| Poster (final project) | Artwork: Cloudflare Workers AI, FLUX.2 [klein] 4B (free daily allowance, ~95 a day; FLUX.1 schnell as automatic backup), graphic styles only. Words: typed by the app on a canvas in free Google Fonts (Anton, DM Serif Display, Archivo Black, Space Grotesk, Fredoka, Inter) |
 
 ---
 
@@ -37,12 +39,22 @@ The organizer's campaign page is now 6 simple steps:
 
 | Step | Button | What happens |
 | --- | --- | --- |
-| 1 Brand card | **Draft with AI** | The AI writes who the brand is (values, history, personality, "never" list). You can edit it. |
-| 2 The moment | **Add the moment** | Place, audience, age group, product, moment, timing, culture notes. |
-| 3 Ideas | **Add AI ideas** | Up to 10 AI agents per click, each acting as a different made-up person (age, city, culture), add one idea each, next to people's ideas. |
-| 4 Top 10 | **Make Top 10** | A safety check blocks real famous names, team/event trademarks, fake "official" claims and tricks on the judge; then the AI ranks the best 10. |
-| 5 Winner | **Pick as winner** | A person picks. The AI never can. |
-| 6 Images | **Make images** | 4 pictures of the winning idea in 4 styles (Cloudflare Workers AI, free tier). Pick one, or Redo. |
+| 1 Brand card | **Write it** / **Shuffle** | The organizer types who the brand is (stands for, values, personality, "never" list, history). **Shuffle** fills everything but the history with random, safe picks to start from. No AI writes it, so nothing about the brand is made up. |
+| 2 The moment | **Find with AI** / **Find trends** | Place, audience, age group, product, moment, timing, culture notes. The trend finder lists the top 5 trends, each tagged **Join**, **Flip** or **Stay away**; **Use as moment** turns one into the moment. |
+| 3 Ideas | **Add AI ideas** / **Fill the gaps** | Up to 10 AI agents per click, each a different made-up person (age, city, culture), add one idea each, next to people's ideas. When the 24 built-in agents are used up, the AI **makes new ones** (saved and reused), up to 60 per campaign. All of them can be edited on the **AI people** page. **Fill the gaps** sorts every idea into 8 kinds (event, challenge, giveaway, video, partnership, cause, product, outdoor) and asks AI people only for the kinds no person tried. The **live idea map** (one bubble per kind, one dot per idea; dashed bubble = a gap) redraws itself as ideas arrive, with a **Before AI / After AI** switch. |
+| 4 Top 10 | **Top 10 with AI** or **Offline (no AI)** / **Test with audience** / **Merge ideas** | A safety check blocks famous names, trademarks, fake "official" claims and tricks on the judge; then the AI judge scores every idea **twice, in shuffled order**, and ranks the best 10. **Test with audience**: 12 AI people say share / click / skip for each, and each idea gets a **trust score** (High / Medium / Low). **Merge ideas**: tick 2 or 3 and the AI combines their best parts (labelled, credited, then checked and scored like any idea). |
+| 5 Winner | **Pick as winner** / **Improve with AI** / **Final check** | A person picks. The AI never can. The AI can suggest an improved version (a person keeps it or not), and a final check (rules + AI brand-safety review) runs before any artwork. |
+| 6 Poster | **Suggest with AI** / **Make artwork** / **Download PNG** / **Print / Save as PDF** | The **poster studio**. The AI suggests the headline, line, button text, colours and font mood; everything is editable. The app **types the words itself** in real fonts on a canvas, so they are always sharp and spelled right. 4 layouts (big headline, split, picture + colour card, words only) × 4 sizes (poster 1200×1800, Instagram post 1080×1080, story 1080×1920, banner 1920×1080). The AI paints **only the artwork**, in 4 graphic styles (flat illustration, paper cut, screen print, painted), each a picture of the idea: no photos, no realistic people, no text. "Words only" needs no AI at all. The words are safety-checked on save, and every download is saved first. The poster size downloads at 2400×3600 for print. |
+
+**Insights tab** (next to Steps, organizer only, refreshes every 10 seconds): the idea map, ideas by kind (people vs AI), who gave ideas (age group and country, from optional profiles and the AI people's cards), what the AI audience liked (a heat map of age group × kind), the Top 3's scores, the funnel from ideas to winner with trust levels, the safety check's reasons, ideas in the order they arrived, and the **honest gain estimate** (what testing your top ideas first is worth, from the experiments, corrected for the winner's curse). **Download CSV** exports every idea with its scores (Excel-safe).
+
+**Brand report** (`/campaigns/:id/report`): one printable page on the winner: why it won, how sure we are, the risks checked, the poster, the numbers and the honest gain. **Save as PDF** uses the browser's print dialog.
+
+**AI people** (`/ai-people`, in the top menu): every AI person (24 built in, the ones the AI made, the ones people added) with their age, city, job, voice and interests. **New AI person** adds one by hand; **Make with AI** adds up to 8 at a time (optionally "for whom", such as "students in New York"); **Edit**, **Retire / Bring back** and **Delete** (only for someone who never gave an idea). Edited people write and react with their new profile from then on.
+
+**Scoreboard** (`/scoreboard`): people ranked by wins, then Top 10 places, then the judge's average score; AI people in their own table. Counts only.
+
+**About you (optional)** on the Account page: age group and country, used only as totals in Insights. The demo people have them filled in.
 
 **Run everything with one command** (from the project folder):
 
@@ -54,12 +66,23 @@ npm start         # starts the backend and the frontend; open http://localhost:5
 **Keys** go in `backend/.env.local` (git-ignored). All are optional; without them every step still works with clearly labelled offline versions.
 
 ```bash
-GEMINI_API_KEY=your-gemini-key            # brand card, AI agents, Top 10 judge
+GEMINI_API_KEY=your-gemini-key            # brand card, AI agents, judge, audience, trends, merge, improve
 CLOUDFLARE_ACCOUNT_ID=your-account-id     # pictures
 CLOUDFLARE_API_TOKEN=your-workers-ai-token
+TAVILY_API_KEY=your-tavily-key            # optional: live web search for the trend finder (1 credit a click)
 ```
 
-The demo campaign is *"Join the city’s big football farewell, our way"* (made-up brand Taronja Juice, organized by the grader account). Choices and trade-offs are listed in `DECISIONS.md`.
+**Experiments** (iterations 1 to 10, real Upworthy reader data): see `experiments/README.md`. Run all the AI ones in one go with the **Run all experiments** button on the **Results** page (grader account), or `python -m experiments.run_all` (about 130 free AI calls, about 25 minutes). The Results page shows each result as soon as it is saved.
+
+**Demo data:** 25 campaigns for well-known US brands (Starbucks, Nike, Target and others; demo examples only, not affiliated with any of them), run by 3 owner accounts. 22 are closed with 25 short, plain ideas each, ready to score; 3 were just posted (Etsy, Allbirds, Sweetgreen). `npm run fresh-demo` deletes every campaign and loads them again (accounts stay). Choices and trade-offs are listed in `DECISIONS.md`.
+
+| Login | Password | What it is |
+|---|---|---|
+| `NYUgrader` | `Courant2026!` | Grader; can manage every campaign |
+| `northstar_marketing` | `DemoPass2026!` | Owns Starbucks, Dunkin’, Chipotle, Krispy Kreme, Panera Bread, Shake Shack, Domino’s, Etsy |
+| `harbor_media` | `DemoPass2026!` | Owns Hershey’s, Oreo, Gatorade, Target, Crayola, Hallmark, Barnes & Noble, Trader Joe’s, Allbirds |
+| `bluepeak_agency` | `DemoPass2026!` | Owns Nike, Converse, Levi’s, Old Navy, Duolingo, Citi Bike, Warby Parker, Sweetgreen |
+| any of the 25 people, e.g. `maya_makes` | `DemoPass2026!` | People who sent the ideas |
 
 ---
 
@@ -104,7 +127,7 @@ npm run dev
 
 Open **http://localhost:5173**. **Log in as the grader:** username `NYUgrader`, password `Courant2026!`
 
-`npm run seed` is safe to run any number of times. It creates the tables if needed, makes sure the grader account exists with that password, and adds the demo data (skipping anything already there), including the three open campaigns the tracker researches. Every demo account (for example `maya_makes` or `brewhaus_team`) uses the password `DemoPass2026!`.
+`npm run seed` is safe to run any number of times. It creates the tables if needed, makes sure the grader account exists with that password, and adds the 25 demo campaigns (skipping any already there). Every demo account (the 3 owners and the 25 people, for example `maya_makes`) uses the password `DemoPass2026!`. To start the demo data over, run `npm run fresh-demo`: it deletes **every** campaign (with its ideas, scores and pictures) and loads the 25 again; accounts, Results numbers and tracker run history stay.
 
 ### 2. Set up the tracker (once)
 
@@ -136,7 +159,7 @@ Open `tracker/.env` and fill in `GEMINI_API_KEY` (or `GROQ_API_KEY`) and `TAVILY
 python -m tracker run
 ```
 
-It researches each campaign listed in `config.yaml`, prints what it found, writes `reports/runN.md` and `traces/runN.jsonl`, and saves the run through the app's API. Open **Market intel** in the app to see it. A run takes a few minutes.
+It researches each campaign listed in `config.yaml`, prints what it found, writes `reports/runN.md` and `traces/runN.jsonl`, and saves the run through the app's API. Read `reports/runN.md` to see it; the trend finder in step 2 uses its latest findings for each campaign. A run takes a few minutes.
 
 ### 4. Run it again
 
@@ -289,8 +312,11 @@ On the free tiers a run costs nothing. The limits in `config.yaml` cap one run a
 - **The first request after a break can take a few seconds.** Neon's free tier puts the database to sleep after 5 idle minutes and wakes it on the next query. The tracker retries the app API twice for this.
 - **The tracker needs the backend running.** Its memory is in the app's database, reached through the API, so start the backend first (step 1).
 - **Run numbers come from the database.** After `python -m tracker reset`, the next run is run 1 again and will overwrite `reports/run1.md`.
-- **Market intel is per user.** Each user sees only their own tracker's runs (the tracker logs in as `NYUgrader`). Other users get an empty Market intel page, and campaigns show no intel box.
+- **Tracker runs belong to the account that ran them** (the tracker logs in as `NYUgrader`). The trend finder uses the latest findings for a campaign whoever ran them.
 - **Logging in after a restart still works.** Tokens are signed with the key in `backend/.secrets/jwt-secret`, which persists across restarts. Tokens expire after 2 hours.
+- **The AI is told not to make up numbers.** Prompts ask for plain words with no invented prices, budgets or statistics. The brand card is written by the organizer, not the AI.
+- **Both scoring buttons always work.** "Offline (no AI)" uses a keyword estimate labelled "not AI", for when the free AI is out of requests.
+- **There is no reinforcement learning.** The judge does not learn from the organizer's picks yet; learning from human picks and real results is future work.
 - **The A1 AI judge is optional.** Without a key, "Score ideas" uses a transparent keyword heuristic labelled *"Offline estimate, not AI"*.
 - **If the database credentials ever stop working** (for example, if Neon revoked them after detecting them in a public repository): create any free PostgreSQL database (Neon, Supabase or Render), paste its connection string into `DATABASE_URL` in `backend/.env`, then run `npm run seed`. Tables are created automatically.
 
@@ -306,7 +332,7 @@ GEMINI_API_KEY=your-key-here
 ANTHROPIC_API_KEY=your-key-here
 ```
 
-Restart the backend. The startup banner shows which judge is active. With both keys set, Claude is used; set `AI_PROVIDER=gemini` to force Gemini. Defaults: `gemini-3.5-flash-lite` and `claude-haiku-4-5-20251001`, changeable with `GEMINI_MODEL` and `ANTHROPIC_MODEL`.
+Restart the backend. The startup banner shows which judge is active. To stay inside the free tier's requests-per-minute limit, the app sends at most 14 AI requests in any minute (`AI_RPM`); extra ones wait their turn instead of being refused. With both keys set, **Gemini (free) is used**; Claude only when there is no Gemini key, or with `AI_PROVIDER=anthropic`. You never need the Claude key. Defaults: `gemini-3.5-flash-lite` and `claude-haiku-4-5-20251001`, changeable with `GEMINI_MODEL` and `ANTHROPIC_MODEL`.
 
 How the judge is kept safe and separate:
 
@@ -375,7 +401,12 @@ All need a login. "organizer" means the campaign's organizer **or the grader acc
 | PUT | `/api/campaigns/:id/brand-card` | organizer | `{"stands_for", "values", "history", "personality", "never"}` | `200 {"brand_card"}` |
 | PUT | `/api/campaigns/:id/context` | organizer | `{"place", "audience", "age_group", "product", "moment", "timing", "culture_notes"}` | `200 {"context"}` |
 | POST | `/api/campaigns/:id/agents` | organizer | `{"count"?: 1-10}` | `200 {"added", "failed", "left", "message", "submissions"}` |
-| GET | `/api/agents` | any user | | `200 {"agents": [...]}` the 16 made-up agent profiles |
+| GET | `/api/agents` | any user | | `200 {"agents": [...], "left"}` every AI person (24 built in, made by the AI, added by people), with `made`, `ideas`, `retired`, `can_edit` |
+| POST | `/api/agents` | any user | `{"name", "age", "city", "country", "job", "voice", "languages", "tags"}` | `201` adds an AI person (made-up first name, adults only, safety-checked; 40 per account) |
+| POST | `/api/agents/invent` | any user | `{"count"?: 1-8, "about"?}` | `201 {"added", "message"}` the AI makes more AI people |
+| PUT | `/api/agents/:key` | who added it, or the grader (built-in ones: grader only) | same as POST | `200` edits it; new ideas and audience tests use the new version |
+| POST | `/api/agents/:key/retire` | same | `{"retired": true \| false}` | `200` retired people keep their old ideas but are never picked |
+| DELETE | `/api/agents/:key` | same | | `200` only for one that never gave an idea (built-in: 409) |
 | POST | `/api/campaigns/:id/images` | organizer, after a winner | | `200 {"maker", "real", "message", "images"}` 4 new pictures (also "Redo") |
 | GET | `/api/campaigns/:id/images` | organizer | | `200 {"images": [...]}` |
 | POST | `/api/campaigns/:id/images/:imageId/choose` | organizer | | `200 {"images": [...]}` |
@@ -389,8 +420,27 @@ All need a login. "organizer" means the campaign's organizer **or the grader acc
 | PUT | `/api/campaigns/:id/factors` | organizer | `{"factors": ["...", ...]}` (0 to 3) | `200 {"score_factors"}` |
 | POST | `/api/campaigns/:id/images/:imageId/keep` | organizer | `{"keep": true \| false}` | `200 {"images"}` kept pictures are never redone |
 | GET | `/api/images/:imageId?download=1` | anyone (long random id) | | the picture as a download |
+| POST | `/api/campaigns/:id/trends` | organizer | | `200 campaign` with `trends: {items (5, each join/flip/avoid), grounded, method}` |
+| POST | `/api/campaigns/:id/trends/:n/use` | organizer | | `200 campaign` trend n becomes the moment (not "Stay away" ones: 409) |
+| POST | `/api/campaigns/:id/audience` | organizer, after the Top 10 | | `200 {"method", "message", "submissions"}` every Top 10 idea gets `audience` and `trust` |
+| POST | `/api/campaigns/:id/merge` | organizer, before a winner | `{"submission_ids": [2 or 3 ids]}` | `200 {"merged_id", "message", "submissions"}` |
+| POST | `/api/campaigns/:id/improve` | organizer, after a winner | | `200 campaign` with `winner.improved` (a suggestion) |
+| POST | `/api/campaigns/:id/improve/decide` | organizer | `{"keep": true \| false}` | `200 campaign` |
+| POST | `/api/campaigns/:id/final-check` | organizer, after a winner | | `200 campaign` with `winner.final_check` (`pass` / `warn` / `block`, reasons) |
+| GET | `/api/results` | any user | | `200 {"experiments", "platform"}` (counts only; idea titles only where you could see them anyway) |
+| POST | `/api/campaigns/:id/agents/fill-gaps` | organizer, before a winner | `{"count"?: 1-8}` (default 4) | `200 {"added", "failed", "left", "gaps", "message", "submissions"}` AI ideas only for the kinds people missed |
+| GET | `/api/campaigns/:id/insights` | organizer | | `200 {"totals", "themes", "dots", "funnel", "trust", "audience", "contributors", "top3", "safety", "arrival", "honest_gain"}` worked out live |
+| GET | `/api/campaigns/:id/export.csv` | organizer | | `200 text/csv` every idea with scores (BOM for Excel; formula-like cells start with `'`) |
+| GET | `/api/scoreboard` | any user | | `200 {"people", "ai", "campaigns"}` counts only, never idea text |
+| GET | `/api/me/profile` | any user | | `200 {"age_group", "country", "age_groups"}` |
+| PUT | `/api/me/profile` | any user | `{"age_group": "18-24".."65+" \| null, "country": text \| null}` | `200 {"age_group", "country"}` (both optional) |
+| GET | `/api/campaigns/:id/poster` | organizer, after a winner | | `200 {"design", "saved", "templates", "sizes", "fonts"}` (a starter design until saved) |
+| POST | `/api/campaigns/:id/poster/suggest` | organizer, after a winner | `{"template"?, "size"?, "art_id"?}` | `200 {"design", "message"}` AI words, colours and font (saved) |
+| PUT | `/api/campaigns/:id/poster` | organizer, after a winner | `{"template", "size", "font", "colors", "copy", "art_id"}` | `200 {"design"}`; blocked words: 400; a picture from another campaign: 404 |
+| GET | `/api/experiments/run` | any user | | `200 {"running", "started_at", "finished_at", "exit_code", "can_run", "log"}` (log for the grader only) |
+| POST | `/api/experiments/run` | grader account | | `202` starts `python -m experiments.run_all`; already running: 409 |
 
-`POST /api/campaigns/:id/evaluate` with `{"force": true}` is the **Re-rank** button: it re-scores every safe idea on the 4 base scores plus the brand factors; the overall score is their average. `POST /api/campaigns/:id/images` makes 4 pictures the first time, then only replaces the ones not kept ("Redo the rest").
+`POST /api/campaigns/:id/evaluate` with `{"force": true}` is the **Re-rank** button: it re-scores every safe idea on the brand factors only; the overall score is their average. A campaign needs at least one brand factor before it can be ranked. With an AI judge every idea is scored `JUDGE_RUNS` times (default 2), each time in a new random order, and the scores are averaged; `evaluation.spread` says how far apart the runs were. The trust rule is in `backend/src/features/audience/trust.js`. `POST /api/campaigns/:id/images` makes 4 pieces of poster artwork the first time, then only replaces the ones not kept ("Redo the rest"). Without a Cloudflare key they are placeholder art drawn in the poster's colours (no words in them).
 
 ## Data model
 
@@ -412,7 +462,8 @@ users ──< tracker_developments (campaign_id, title, summary, first_run_id)
 Final project additions (created by `backend/src/features/schema.js`, also on every start):
 
 ```
-users.agent_profile        the 16 made-up AI personas are users with a profile (they can't log in)
+users.agent_profile        the made-up AI people are users with a profile (they can't log in): the 24 built-in
+                           ones (copied from the code on first use, then editable), AI-made and people-made ones
 campaigns.brand_card       JSON: stands for, values, history, personality, "never" list
 campaigns.context          JSON: the moment card (place, audience, age group, product, moment, timing, culture)
 submissions.origin         'human' or 'agent'
@@ -420,6 +471,20 @@ safety_checks              one row per idea: pass / warn / block, with the reaso
 idea_images                the winner's pictures (bytes stored in the database), style, prompt, kept, chosen
 campaigns.score_factors    up to 3 brand factors; evaluations.factor_scores holds each idea's scores on them
 context.ai_fields          which moment fields the AI filled (people's fields are never changed by the AI)
+users.agent_profile.made   'builtin', 'ai' (the AI made them) or 'person' (added on the AI people page);
+                           .created_by, .retired and .edited record who added them and their state
+evaluations.runs / spread  how many times the judge scored the idea, and how far apart the scores were
+audience_reactions         the virtual audience: one row per idea per AI person (share / click / skip + why)
+campaigns.trends           the trend finder's 5 trends (join / flip / avoid) and what they were based on
+submissions.merged_from    for merged ideas: which ideas they combine (credited on the idea)
+submissions.improved       the winner's AI-improved version, and whether a person kept it
+submissions.final_check    the final check on the text pictures are made from
+submissions.theme          one of 8 kinds of idea (event, challenge, giveaway, video, partnership,
+                           cause, product, outdoor), tagged by the AI in batches (rules without a key)
+submissions.theme_method   who tagged it: the AI model, 'rules', or 'gap-fill'
+users.age_group / country  optional "about you", only ever shown as totals
+campaigns.poster           JSON: the poster design (layout, size, font, colours, words, artwork id,
+                           safety notes); cleared when the winner is undone
 ```
 
 Uniqueness rules live in the database itself (case-insensitive unique indexes on username and email, one idea per person, one winner per campaign, one number per run per user, each development at most once in a run's top list), so they hold even when two requests race.
@@ -482,19 +547,26 @@ backend/
     services/            submissions.js (ranking), trackerHistory.js (New/Still/Dropped)
     ai/                  the A1 judge: evaluator.js, prompt.js, offline.js, providers/
     lib/                 validation, user serialization, errors
-    features/            final project: brand/, context/, agents/, safety/, images/, shared/, schema.js
-  scripts/               seed.js, demo-data.js, check.js, reset-demo.js
+    features/            final project: brand/, context/, agents/ (+ gaps.js: fill the gaps), safety/,
+                         images/ (poster artwork), edit/, factors/, trends/, audience/ (and the trust
+                         rule), merge/, final/, themes/ (8 kinds of idea), insights/ (charts, CSV,
+                         scoreboard, honest gain), poster/ (poster design API), profile/ (about you),
+                         results/ (+ runner.js: "Run all experiments"), shared/, schema.js
+  scripts/               seed.js, fresh-demo.js, demo-data.js, demo/ (the 25 campaigns), check.js
 tools/                   setup.mjs and start.mjs (npm run setup / npm start from the top folder)
-experiments/             the Upworthy experiments (python -m experiments.with_without, ...)
+experiments/             the Upworthy experiments, iterations 2 to 10 (python -m experiments.run_all runs 5 to 10)
 DECISIONS.md             every major choice, as short Q and A
 frontend/
   src/
     main.jsx, App.jsx    entry point and routes
     api.js, auth.jsx     API client and login state
-    pages/               Login, Register, Home, Campaigns, NewCampaign, CampaignDetail, Intel, Account
-    components/          layout, shared UI, MarketIntelBox
-    features/            final project: flow/ (the 6 steps), brand/, moment/, ideas/, top10/, images/
-    styles/flow.css      styles for the 6-step flow
+    pages/               Login, Register, Home, Campaigns, NewCampaign, CampaignDetail (Steps | Insights),
+                         Report (brand report), Scoreboard, AiPeople, Results (+ Run all), Account (+ about you)
+    components/          layout, shared UI
+    features/            final project: flow/ (the 6 steps), brand/, moment/ (+ trends), ideas/ (+ fill
+                         the gaps), top10/ (+ audience, trust, merge), poster/ (the poster studio: fonts,
+                         typesetting, templates, PNG/PDF), insights/ (idea map, charts), edit/
+    styles/              flow.css, simple.css, more.css, dec.css, studio.css, insights.css
     styles.css           all styles (no CSS framework)
 ```
 
@@ -511,6 +583,10 @@ Development mode with auto-restart: `npm run dev` in `backend/` restarts the API
 | Timed out connecting to the database | Neon was asleep or your connection dropped. Try again after a few seconds. |
 | Windows PowerShell: "running scripts is disabled" | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once (this also lets `Activate.ps1` run), or use Command Prompt (`.venv\Scripts\activate.bat`). |
 | `Cannot find module @rollup/rollup-...` | A known npm bug with optional packages. In `frontend/`, delete `node_modules` and `package-lock.json`, then run `npm install` again. |
+| The poster says "fonts couldn't load" | The poster fonts come from Google Fonts in your browser, which needs internet. Offline, similar system fonts stand in; reload when you're back online. |
+| "Run all experiments" says Python wasn't found | Install Python 3.8+ from python.org (tick "Add to PATH" on Windows), or set `PYTHON=C:\path\to\python.exe` in `backend/.env.local`, then restart. |
+| Poster artwork is placeholder shapes | No Cloudflare key, or today's free allowance (about 100 pictures) is used up. Add the keys to `backend/.env.local`, or try again tomorrow; "Words only" and the shapes still make a finished poster. |
+| AI artwork doesn't match the idea | Press **Redo the rest** (new scenes each time), or **Use the app's shapes**. Each picture is described from the winning idea; if the idea is mostly about words (a slogan, a name), there is little left to draw, so the shapes or "Words only" layout may suit it better. |
 | `No module named tracker` | Run the command from the `crowdcampaign-final-project` folder (the one that contains `config.yaml`). |
 | `No module named yaml` or `requests` | Activate the virtual environment, then `pip install -r tracker/requirements.txt`. |
 | `Can't start: No model API key found` or `Can't start: ... is not set` | Fill in that key in `tracker/.env` (copied from `tracker/.env.example`). |
@@ -522,3 +598,4 @@ Development mode with auto-restart: `npm run dev` in `backend/` restarts the API
 | Mac: `CERTIFICATE_VERIFY_FAILED` | Run "Install Certificates.command" from your Python folder in Applications, or reinstall `requests`. |
 | Login worked, then everything says "log in again" | Tokens last 2 hours. Log in again. |
 | Scores say "Offline estimate, not AI" | No A1 judge key is set. That's fine; see "Enabling the AI judge". |
+| AI Studio shows more requests a minute than your limit (for example RPM 19/15), or "rate limit or quota reached" | The app now spaces its AI requests to at most 14 a minute (`AI_RPM`, default 14), so busy moments just take a little longer. If you still go over (for example while experiments run at the same time), set `AI_RPM=10` in `backend/.env.local` and restart. The daily limit resets at midnight Pacific; meanwhile `AI_PROVIDER=offline` keeps every step working, labelled "not AI". |

@@ -8,12 +8,12 @@ k: 5
 # The campaigns to research (at most 5). Each is matched to the app by its exact title,
 # and each has its own research topic. Results appear on that campaign's page in the app.
 campaigns:
-  - title: Get NYC students talking about zero-sugar lemonade
-    topic: zero-sugar and better-for-you soda and lemonade brands, their product launches and marketing aimed at Gen Z and college students
-  - title: Name and launch our oat-milk cold brew
-    topic: oat-milk and plant-based coffee drinks, cold brew launches, and coffee chain marketing campaigns
-  - title: Make our refillable bottle the one everyone carries
-    topic: reusable water bottle brands, viral bottle trends, product launches and marketing campaigns
+  - title: Holiday gifts from small makers
+    topic: handmade and small-business holiday gift trends, maker marketplaces and gift-shopping campaigns
+  - title: Comfortable shoes for walking the city
+    topic: comfortable everyday walking shoes, city walking trends and shoe brand marketing campaigns
+  - title: Fresh lunches for busy workdays
+    topic: fresh salad and bowl lunch chains, office lunch trends and fast-casual marketing campaigns
 
 # The model that makes the decisions. "auto" uses the first provider below whose API key
 # is set in tracker/.env. Any OpenAI-compatible endpoint works: add base_url and key_env.

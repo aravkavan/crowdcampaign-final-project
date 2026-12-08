@@ -5,7 +5,7 @@ import { requireAuth } from '../auth/requireAuth.js';
 import { HttpError, bodyOf } from '../lib/http.js';
 import { isUuid, lengthProblem, text } from '../lib/validate.js';
 import { rankedSubmissions } from '../services/submissions.js';
-import { agentDetails } from '../features/agents/personas.js';
+import { agentDetails, mergeDetails } from '../features/agents/personas.js';
 import { isAdmin } from '../features/shared/admin.js';
 
 export const campaignsRouter = Router();
@@ -22,7 +22,7 @@ function campaignStatus(row, now = Date.now()) {
 
 // $1 is always the id of the person asking.
 const CAMPAIGN_COLUMNS = `
-  c.id, c.brand, c.title, c.brief, c.prize, c.deadline, c.created_at, c.brand_card, c.context, c.score_factors,
+  c.id, c.brand, c.title, c.brief, c.prize, c.deadline, c.created_at, c.brand_card, c.context, c.score_factors, c.trends, c.poster,
   c.organizer_id, u.username AS organizer_username,
   (SELECT count(*)::int FROM submissions s WHERE s.campaign_id = c.id) AS submission_count,
   EXISTS (SELECT 1 FROM submissions s WHERE s.campaign_id = c.id AND s.is_winner) AS has_winner,
@@ -46,6 +46,10 @@ function shapeCampaign(row, viewer) {
     brand_card: row.brand_card ?? null,
     context: row.context ?? null,
     score_factors: row.score_factors ?? [],
+    // Trends help everyone pitch, so everyone sees them; only the organizer can refresh them.
+    trends: row.trends ?? null,
+    // The winner's poster design (words, colours, layout). Only those who manage the campaign see it.
+    poster: owner || admin ? (row.poster ?? null) : null,
     organizer: { id: row.organizer_id, username: row.organizer_username },
     submission_count: row.submission_count,
     status: campaignStatus(row),
@@ -86,7 +90,11 @@ function shapeIdea(row) {
       id: row.author_id,
       username: row.author_username,
       agent: agentDetails(agent),
+      merge: mergeDetails(agent),
     },
+    // The winner's AI-improved version and final check (organizer view only; see campaignDetail).
+    improved: row.improved ?? null,
+    final_check: row.final_check ?? null,
   };
 }
 
@@ -97,7 +105,7 @@ export async function campaignDetail(id, viewer) {
   const viewerId = typeof viewer === 'object' ? viewer?.id : viewer;
   const { rows } = await query(
     `SELECT s.id, s.title, s.content, s.is_winner, s.created_at, s.origin, s.author_id,
-            u.username AS author_username, u.agent_profile
+            s.improved, s.final_check, u.username AS author_username, u.agent_profile
        FROM submissions s JOIN users u ON u.id = s.author_id
       WHERE s.campaign_id = $1 AND (s.author_id = $2 OR s.is_winner)`,
     [campaign.id, viewerId],

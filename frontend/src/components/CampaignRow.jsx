@@ -7,7 +7,10 @@ export default function CampaignRow({ campaign: c }) {
   return (
     <Link to={`/campaigns/${c.id}`} className="brief-row">
       <div className="brief-main">
-        <p className="brief-brand">{c.brand}</p>
+        <p className="brief-brand">
+          {c.brand}
+          {c.organizer?.username ? <span className="brief-owner"> · by @{c.organizer.username}</span> : null}
+        </p>
         <h3 className="brief-title">{c.title}</h3>
         <p className="brief-excerpt">{c.brief}</p>
       </div>

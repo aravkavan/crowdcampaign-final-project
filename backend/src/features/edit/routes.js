@@ -25,6 +25,8 @@ organizerRoute(editRouter, 'delete', '/campaigns/:id/winner', async (req, res, c
   await withTransaction(async (client) => {
     await client.query('DELETE FROM idea_images WHERE campaign_id = $1', [campaign.id]);
     await client.query('UPDATE submissions SET is_winner = false WHERE campaign_id = $1 AND is_winner', [campaign.id]);
+    // The poster was written for that winner, so it goes too (its words would be wrong).
+    await client.query('UPDATE campaigns SET poster = NULL WHERE id = $1', [campaign.id]);
   });
   res.json(await campaignDetail(campaign.id, req.user));
 });

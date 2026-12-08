@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { api, imageSrc } from '../api.js';
 import { useAuth } from '../auth.jsx';
-import MarketIntelBox from '../components/MarketIntelBox.jsx';
 import ShortText from '../components/ShortText.jsx';
 import { Alert, Button, EmptyState, Field, PageLoader, StatusBadge } from '../components/ui.jsx';
 import BrandCardView, { hasBrandCard } from '../features/brand/BrandCardView.jsx';
 import EditCampaign from '../features/edit/EditCampaign.jsx';
 import OrganizerFlow from '../features/flow/OrganizerFlow.jsx';
 import SourceTag from '../features/ideas/SourceTag.jsx';
+import InsightsTab from '../features/insights/InsightsTab.jsx';
 import MomentView, { hasMoment } from '../features/moment/MomentView.jsx';
 import { formatDateTime, timeLeft } from '../lib/format.js';
 
@@ -49,7 +49,10 @@ export default function CampaignDetail() {
     <div className="page">
       <Link to="/campaigns" className="back-link">All campaigns</Link>
       <header className="campaign-head">
-        <p className="campaign-brand">{campaign.brand}</p>
+        <p className="campaign-brand">
+          {campaign.brand}
+          <span className="brief-owner"> · by @{campaign.organizer.username}</span>
+        </p>
         <h1 className="display campaign-title">{campaign.title}</h1>
       </header>
 
@@ -87,19 +90,44 @@ export default function CampaignDetail() {
         </aside>
       </div>
 
-      {campaign.can_manage ? <EditCampaign key={campaign.id} campaign={campaign} onSaved={load} /> : null}
-
       {campaign.winner && !campaign.can_manage ? <WinnerBanner winner={campaign.winner} campaign={campaign} /> : null}
 
-      {campaign.can_manage ? (
-        <OrganizerFlow campaign={campaign} onChanged={load} />
-      ) : (
-        <ParticipantPanel campaign={campaign} onSubmitted={load} />
-      )}
-
-      {/* Market intel from the tracker, below the main steps so the flow stays first. */}
-      <MarketIntelBox campaignId={campaign.id} />
+      {campaign.can_manage ? <ManagerViews campaign={campaign} onChanged={load} /> : <ParticipantPanel campaign={campaign} onSubmitted={load} />}
     </div>
+  );
+}
+
+// For the organizer (and admins): the 6 steps, or the Insights charts (#insights), plus the
+// printable brand report on its own page.
+function ManagerViews({ campaign, onChanged }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const tab = location.hash === '#insights' ? 'insights' : 'steps';
+  const pick = (next) => navigate(`${location.pathname}${next === 'insights' ? '#insights' : ''}`, { replace: true });
+  return (
+    <>
+      <div className="view-tabs" role="tablist" aria-label="Campaign views">
+        <button type="button" role="tab" id="tab-steps" aria-selected={tab === 'steps'} aria-controls="view-steps" onClick={() => pick('steps')}>
+          Steps
+        </button>
+        <button type="button" role="tab" id="tab-insights" aria-selected={tab === 'insights'} aria-controls="view-insights" onClick={() => pick('insights')}>
+          Insights
+        </button>
+        <Link className="view-tab-link" to={`/campaigns/${campaign.id}/report`}>
+          Brand report
+        </Link>
+      </div>
+      {tab === 'insights' ? (
+        <div id="view-insights" role="tabpanel" aria-labelledby="tab-insights">
+          <InsightsTab campaign={campaign} />
+        </div>
+      ) : (
+        <div id="view-steps" role="tabpanel" aria-labelledby="tab-steps">
+          <EditCampaign key={campaign.id} campaign={campaign} onSaved={onChanged} />
+          <OrganizerFlow campaign={campaign} onChanged={onChanged} />
+        </div>
+      )}
+    </>
   );
 }
 
@@ -121,8 +149,8 @@ function WinnerBanner({ winner, campaign }) {
         </div>
         {campaign.winner_image ? (
           <figure className="winner-image">
-            <img src={imageSrc(campaign.winner_image)} alt="Picture for the winning idea" />
-            <figcaption>AI mockup</figcaption>
+            <img src={imageSrc(campaign.winner_image)} alt="Artwork for the winning idea" />
+            <figcaption>AI artwork</figcaption>
           </figure>
         ) : null}
       </div>

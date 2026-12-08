@@ -18,15 +18,16 @@ function fit(persona, context) {
   let score = 0;
   if (place && (place.includes(plain(persona.city)) || place.includes(plain(persona.country)))) score += 4;
   if (place && plain(persona.city).split(/[ ,]+/).some((part) => part.length > 3 && place.includes(part))) score += 1;
-  score += persona.tags.filter((tag) => audience.includes(tag) || audience.includes(tag.replace(/s$/, ''))).length * 2;
+  score += (persona.tags ?? []).filter((tag) => audience.includes(tag) || audience.includes(tag.replace(/s$/, ''))).length * 2;
   const range = ageRange(context.age_group);
   if (range && persona.age >= range[0] && persona.age <= range[1]) score += 2;
   return score;
 }
 
 // Agents not yet used in this campaign, best fit first, at most `count`.
-export function pickAgents(context, usedKeys, count) {
-  return PERSONAS.map((persona, order) => ({ persona, order, score: fit(persona, context) }))
+// `pool` is the 16 built-in agents plus any the AI made earlier (see pool.js).
+export function pickAgents(context, usedKeys, count, pool = PERSONAS) {
+  return pool.map((persona, order) => ({ persona, order, score: fit(persona, context) }))
     .filter(({ persona }) => !usedKeys.has(persona.key))
     .sort((a, b) => b.score - a.score || a.order - b.order)
     .slice(0, count)

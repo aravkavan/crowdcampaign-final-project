@@ -89,7 +89,7 @@ export default function Home() {
                     <Link to={`/campaigns/${c.id}`} className="mini-row">
                       <span className="mini-main">
                         <span className="mini-title">{c.title}</span>
-                        <span className="mini-meta">for {c.brand}</span>
+                        <span className="mini-meta">for {c.brand}{c.organizer?.username ? ` · by @${c.organizer.username}` : ''}</span>
                       </span>
                       {c.you_won ? (
                         <span className="won-tag">You won</span>

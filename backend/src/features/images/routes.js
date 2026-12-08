@@ -11,33 +11,46 @@ import { query } from '../../db.js';
 import { HttpError, bodyOf } from '../../lib/http.js';
 import { isUuid } from '../../lib/validate.js';
 import { organizerRoute } from '../shared/organizer.js';
+import { finalText, textHash } from '../final/check.js';
+import { runFinalCheck, winnerRow } from '../final/routes.js';
 import { mapLimit } from '../shared/text.js';
 import { imageMakerLabel, imageMakerReady, makeImage } from './cloudflare.js';
 import { placeholderImage } from './placeholder.js';
-import { STYLES, imagePrompts } from './prompts.js';
+import { OLD_LABELS, STYLES, imagePrompts } from './prompts.js';
 import { chooseImage, currentImages, dropUnkept, keepImage, nextRound, readImage, saveImages, shapeImage, stylesToRedo } from './store.js';
 
 export const imagesRouter = Router();
 
-const LABELS = Object.fromEntries(STYLES.map((s) => [s.key, s.label]));
+const LABELS = { ...OLD_LABELS, ...Object.fromEntries(STYLES.map((s) => [s.key, s.label])) };
 
-async function winnerOf(campaign) {
-  const { rows } = await query('SELECT id, title, content FROM submissions WHERE campaign_id = $1 AND is_winner', [campaign.id]);
+// The winner as pictures should show it (its improved version if a person kept it), after the
+// final check. The check re-runs whenever the text changed since it last ran.
+async function checkedWinner(campaign) {
+  const { rows } = await query('SELECT 1 FROM submissions WHERE campaign_id = $1 AND is_winner', [campaign.id]);
   if (!rows[0]) throw new HttpError(409, 'Pick a winner first. Pictures are made only for the winning idea.');
-  return rows[0];
+  const row = await winnerRow(campaign);
+  const text = finalText(row);
+  let check = row.final_check;
+  if (!check || check.hash !== textHash(text.title, text.content)) check = await runFinalCheck(campaign, row);
+  if (check.status === 'block') {
+    const why = check.reasons.find((r) => r.level === 'block')?.why ?? 'a serious risk';
+    throw new HttpError(409, `The final check blocked this idea (${why}). Improve it or pick another winner first.`);
+  }
+  return { id: row.id, title: text.title, content: text.content };
 }
 
 organizerRoute(imagesRouter, 'post', '/campaigns/:id/images', async (req, res, campaign) => {
-  const winner = await winnerOf(campaign);
+  const winner = await checkedWinner(campaign);
   const styles = await stylesToRedo(campaign.id, STYLES.map((s) => s.key));
   const prompts = (await imagePrompts(winner, campaign)).filter((p) => styles.includes(p.style));
   const real = imageMakerReady();
   const errors = [];
 
   const made = await mapLimit(prompts, 2, async (p) => {
-    if (!real) return { ...p, ...placeholderImage(p.style, p.label, winner.title), method: 'placeholder' };
+    if (!real) return { ...p, ...placeholderImage(p.style, { colors: campaign.poster?.colors }), method: 'placeholder' };
     try {
-      return { ...p, ...(await makeImage(p.prompt)), method: imageMakerLabel() };
+      const picture = await makeImage(p.prompt);
+      return { ...p, bytes: picture.bytes, mime: picture.mime, method: imageMakerLabel(picture.model) };
     } catch (err) {
       errors.push(err.message);
       return null;
@@ -51,7 +64,7 @@ organizerRoute(imagesRouter, 'post', '/campaigns/:id/images', async (req, res, c
   await dropUnkept(campaign.id, round);
   const message = real
     ? `Made ${good.length} new picture${good.length === 1 ? '' : 's'}.${errors.length ? ` ${errors.length} failed (${errors[0]}).` : ''}`
-    : `Made ${good.length} placeholder cards (no picture key set).`;
+    : `Made ${good.length} placeholder artworks (no picture key set).`;
   const rows = await currentImages(campaign.id);
   res.json({ maker: imageMakerLabel(), real, message, made: saved.length, images: rows.map((row) => shapeImage(row, LABELS)) });
 });

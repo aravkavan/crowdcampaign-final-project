@@ -1,0 +1,111 @@
+{
+ "iteration": 8,
+ "question": "Does filling the gaps give more variety than random AI ideas?",
+ "run_at": "2026-11-30T23:42:08-05:00",
+ "model": "gemini:gemini-3.5-flash-lite",
+ "dry_run": false,
+ "partial": null,
+ "settings": {
+  "stories": 30,
+  "seed": 7,
+  "writers": [
+   "Maya",
+   "Jake"
+  ],
+  "angles": [
+   "question",
+   "number",
+   "reaction",
+   "quote",
+   "explainer",
+   "story",
+   "surprise",
+   "call"
+  ]
+ },
+ "stories": 20,
+ "random": {
+  "angles": 2.9,
+  "variety": 0.94,
+  "best_score": 7.85
+ },
+ "gap": {
+  "angles": 3.45,
+  "variety": 0.93,
+  "best_score": 7.8,
+  "hit_target_pct": 90.0
+ },
+ "verdict": "Gap-filling AI covered more angles (3.45 vs 2.9 of 4)",
+ "ai_calls": 29,
+ "examples": [
+  {
+   "lede": "Oh, boy. Yeah... I kind of can't see it going the same way for African American characters as it did for Caucasian ones.",
+   "people": [
+    "What 'Sons Of Anarchy' And 'Breaking Bad' Would Have Been Like If The Stars Were Black Men",
+    "If The Main Characters Were Black Men, How Would Your Favorite TV Shows Be Different?"
+   ],
+   "people_angles": [
+    "question",
+    "question"
+   ],
+   "random": [
+    "This Powerful Truth About Representation Will Totally Change How You See Movies.",
+    "Why Television Still Struggles to Tell Everyone's Story Fairly"
+   ],
+   "gap": [
+    "Check out this look at diversity in media that totally demands your attention on Instagram today.",
+    "1 difference in how black and white characters are handled on screen"
+   ],
+   "targets": [
+    "call",
+    "number"
+   ]
+  },
+  {
+   "lede": "He takes down climate change deniers using only air-quotes and the phrase \"so-called.\"",
+   "people": [
+    "A serious joke about climate change reveals one big question: how can we really change minds?",
+    "A \u201cha-ha\" funny joke about climate change reveals a funny-like-strange problem about changing minds"
+   ],
+   "people_angles": [
+    "question",
+    "question"
+   ],
+   "random": [
+    "This Epic Shut-Down Of Climate Deniers Is Giving Us All The Friday Feels.",
+    "Watch This Guy Shut Down Climate Deniers Without Breaking a Sweat"
+   ],
+   "gap": [
+    "You won't believe how this guy destroys climate change deniers with just a few air-quotes.",
+    "How one guy shuts down climate deniers using just air-quotes"
+   ],
+   "targets": [
+    "surprise",
+    "explainer"
+   ]
+  },
+  {
+   "lede": "It's really, really hard to be this bad ass. Luckily, she's got it covered.",
+   "people": [
+    "She Stripped Down To Her Underwear On A Busy Street And Held Up 2 Bags. And Everyone Stared.",
+    "A Woman In Lingerie Is Fighting Back Against Street Harassment, And The Crowd Is Speechless"
+   ],
+   "people_angles": [
+    "story",
+    "story"
+   ],
+   "random": [
+    "Major Badass Alert: You Need To See How She Handles This Like A Boss.",
+    "She Makes Badass Look Easy, and You've Got to See This"
+   ],
+   "gap": [
+    "\"It's really, really hard to be this bad ass,\" and she proves it flawlessly.",
+    "Can she really handle being this tough all the time?"
+   ],
+   "targets": [
+    "quote",
+    "question"
+   ]
+  }
+ ]
+}

@@ -3,14 +3,17 @@ import { useAuth } from './auth.jsx';
 import Layout from './components/Layout.jsx';
 import { PageLoader } from './components/ui.jsx';
 import Account from './pages/Account.jsx';
+import AiPeople from './pages/AiPeople.jsx';
 import CampaignDetail from './pages/CampaignDetail.jsx';
 import Campaigns from './pages/Campaigns.jsx';
 import Home from './pages/Home.jsx';
-import Intel from './pages/Intel.jsx';
 import Login from './pages/Login.jsx';
 import NewCampaign from './pages/NewCampaign.jsx';
 import NotFound from './pages/NotFound.jsx';
 import Register from './pages/Register.jsx';
+import Report from './pages/Report.jsx';
+import Results from './pages/Results.jsx';
+import Scoreboard from './pages/Scoreboard.jsx';
 import ServerDown from './pages/ServerDown.jsx';
 
 // Pages that need a login. Anyone else is sent to /login, then brought back.
@@ -43,7 +46,11 @@ export default function App() {
       <Route path="/campaigns" element={<Protected><Campaigns /></Protected>} />
       <Route path="/campaigns/new" element={<Protected><NewCampaign /></Protected>} />
       <Route path="/campaigns/:id" element={<Protected><CampaignDetail /></Protected>} />
-      <Route path="/intel" element={<Protected><Intel /></Protected>} />
+      <Route path="/campaigns/:id/report" element={<Protected><Report /></Protected>} />
+      <Route path="/ai-people" element={<Protected><AiPeople /></Protected>} />
+      <Route path="/intel" element={<Navigate to="/ai-people" replace />} />
+      <Route path="/results" element={<Protected><Results /></Protected>} />
+      <Route path="/scoreboard" element={<Protected><Scoreboard /></Protected>} />
       <Route path="/account" element={<Protected><Account /></Protected>} />
       <Route path="*" element={<Protected><NotFound /></Protected>} />
     </Routes>
